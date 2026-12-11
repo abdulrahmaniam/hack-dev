@@ -1,0 +1,25 @@
+# HackDev
+
+> HackDev is a static event website for FIC's first student web-development hackathon.
+
+HackDev teaches beginners to build, ship, and deploy a personal portfolio in one day. The site is in English and includes event details, schedule information, and a waitlist form.
+
+## Key files
+
+- `index.html`: page structure, event content, waitlist markup, and metadata
+- `styling/style.css`: all visual styling and responsive layout
+- `js/main.js`: dynamic year, waitlist validation, submission behavior, and feedback
+- `assets/favicon.svg`: site favicon
+- `assets/fonts/Excalifont-Regular.woff2`: local display font
+
+## Development
+
+This is a dependency-free static site. Serve the repository with `python -m http.server 8000`, then open `http://localhost:8000`.
+
+## Event rules
+
+The event page states that generative AI is not allowed for participating projects. Ask a human maintainer before changing this event rule or event details.
+
+## Integration notes
+
+The waitlist currently submits a Discord embed directly from browser JavaScript. Public deployments should proxy submissions through a server or serverless function and keep webhook credentials private.
