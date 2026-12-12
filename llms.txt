@@ -22,4 +22,4 @@ The event page states that generative AI is not allowed for participating projec
 
 ## Integration notes
 
-The waitlist currently submits a Discord embed directly from browser JavaScript. Public deployments should proxy submissions through a server or serverless function and keep webhook credentials private.
+The waitlist submits to a Cloudflare Worker route (`/api/waitlist`). The Worker keeps the Discord webhook in a secret and validates submissions server-side.

@@ -11,10 +11,10 @@
     return;
   }
 
-  // The URL is visible in the page source. If the webhook gets abused,
-  // rotate it in Discord and replace it here. For a public launch, a small
-  // Cloudflare Worker can hold the URL privately and proxy the request.
-  var WEBHOOK_URL = 'https://discord.com/api/webhooks/1580943549594337331/0v5WeriM2OiAL7Pft4jG6eLaq0fJQnBeJOLlDu0Jh2ypNVa7UJGsd9xsB2jp2P2RmZbd';
+  // Submissions go to the Worker route, which holds the Discord webhook in a
+  // secret. No credentials live in this file or anywhere else the browser
+  // can read.
+  var ENDPOINT = '/api/waitlist';
   var MIN_GAP = 30000;
 
   var button = form.querySelector('button[type="submit"]');
@@ -38,33 +38,6 @@
     }
     note.textContent = message;
     note.classList.toggle('is-error', state === 'error');
-  }
-
-  function clean(value, limit) {
-    var text = String(value || '').replace(/\s+/g, ' ').trim();
-    if (!text) {
-      return 'Not provided';
-    }
-    if (text.length > limit) {
-      text = text.slice(0, limit - 3) + '...';
-    }
-    return text.replace(/([*_~`|>\\])/g, '\\$1');
-  }
-
-  function formatDate(value) {
-    var parts = String(value || '').split('-');
-    if (parts.length !== 3) {
-      return value;
-    }
-    var date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    if (isNaN(date.getTime())) {
-      return value;
-    }
-    return date.toLocaleDateString('en-GB', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    });
   }
 
   function showSuccess() {
@@ -129,23 +102,11 @@
     }
 
     var payload = {
-      username: 'HackDev Waitlist',
-      allowed_mentions: { parse: [] },
-      embeds: [
-        {
-          title: 'New HackDev waitlist entry',
-          color: 0x03bd98,
-          fields: [
-            { name: 'Name', value: clean(name, 1024), inline: true },
-            { name: 'Email', value: clean(email, 1024), inline: true },
-            { name: 'Date of birth', value: clean(formatDate(dobValue), 1024), inline: true },
-            { name: 'College ID', value: clean(collegeId, 1024), inline: true },
-            { name: 'Grade / section', value: clean(grade, 1024), inline: true }
-          ],
-          timestamp: new Date().toISOString(),
-          footer: { text: 'hackdev.abdulrahman.im' }
-        }
-      ]
+      name: name,
+      email: email,
+      dob: dobValue,
+      college_id: collegeId,
+      grade: grade
     };
 
     form.dataset.submitting = 'true';
@@ -156,14 +117,30 @@
     setNote('Sending your details...', '');
 
     try {
-      var response = await fetch(WEBHOOK_URL, {
+      var response = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
 
+      var result = null;
+      try {
+        result = await response.json();
+      } catch (error) {
+        result = null;
+      }
+
       if (!response.ok) {
-        throw new Error('HTTP ' + response.status);
+        var message =
+          (result && typeof result.error === 'string' && result.error) ||
+          'Could not send your details. Check your connection and try again.';
+        setNote(message, 'error');
+        form.dataset.submitting = 'false';
+        if (button) {
+          button.disabled = false;
+          button.textContent = defaultLabel;
+        }
+        return;
       }
 
       try {
