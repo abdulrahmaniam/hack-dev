@@ -131,9 +131,15 @@
       }
 
       if (!response.ok) {
-        var message =
-          (result && typeof result.error === 'string' && result.error) ||
-          'Could not send your details. Check your connection and try again.';
+        var message;
+        if (result && typeof result.error === 'string') {
+          message = result.error;
+        } else if (response.status === 404 || response.status === 405 || response.status === 501) {
+          message =
+            'The waitlist endpoint is not running here. Locally, use "npx wrangler dev" instead of a plain static server.';
+        } else {
+          message = 'Could not send your details. Check your connection and try again.';
+        }
         setNote(message, 'error');
         form.dataset.submitting = 'false';
         if (button) {

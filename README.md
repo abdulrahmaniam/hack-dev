@@ -40,17 +40,15 @@ There is no package manager or frontend build step. The Cloudflare Worker in `wo
 
 ## Local development
 
-Run the project from a static HTTP server so browser JavaScript and relative assets behave like they do in deployment.
-
-From the repository root:
+Run the site through Wrangler so the `/api/waitlist` route exists:
 
 ```powershell
-python -m http.server 8000
+npx wrangler dev
 ```
 
-Then open http://localhost:8000.
+Then open the URL Wrangler prints (usually http://localhost:8787). Wrangler reads `.env` automatically, so a filled-in `.env` makes real submissions work locally.
 
-You can also open `index.html` directly, but an HTTP server is recommended for consistent testing.
+A plain static server (`python -m http.server`) only serves files: it has no `/api/waitlist` route, so submitting the form always fails. That is expected, not a bug.
 
 ## Editing
 
@@ -79,7 +77,7 @@ The webhook URL is a Worker secret and never reaches the browser:
 wrangler secret put DISCORD_WEBHOOK
 ```
 
-For local development against the real webhook, copy `.env.example` to `.env` and fill it in. `.env` is git-ignored and excluded from uploaded assets by `.assetsignore`. Run the site through Wrangler (`npx wrangler dev`) so the `/api/waitlist` route exists; a plain static server has no endpoint.
+For local development against the real webhook, copy `.env.example` to `.env` and fill it in. `.env` is git-ignored and excluded from uploaded assets by `.assetsignore`. `.env` is **local only** — `wrangler deploy` does not turn it into a secret.
 
 Optional per-IP throttling: create a KV namespace (`wrangler kv namespace create RATE_LIMIT`), add the binding to `wrangler.jsonc`, and the worker limits each IP to 5 submissions a minute.
 
@@ -97,7 +95,31 @@ wrangler deploy
 wrangler secret put DISCORD_WEBHOOK
 ```
 
-If you set variables in the Cloudflare dashboard instead, `DISCORD_WEBHOOK` must be a **secret**, not a build variable — build variables in a static site get inlined into the JavaScript bundle and are public.
+If you set variables in the Cloudflare dashboard instead, `DISCORD_WEBHOOK` must be a **runtime secret** (Worker → Settings → Variables and Secrets → type *Secret*), not a build variable and not a `.env` entry. Build values never reach the running Worker, and `.env` is only read by local dev.
+
+## Troubleshooting
+
+**"Waitlist is not configured yet" in production** — the Worker is running but cannot see `DISCORD_WEBHOOK`. Set it on the deployed Worker, then deploy again:
+
+```powershell
+wrangler secret put DISCORD_WEBHOOK
+wrangler deploy
+wrangler secret list
+curl https://hackdev.abdulrahman.im/api/health
+```
+
+`/api/health` reports whether the binding exists without ever returning the value:
+
+```json
+{ "ok": true, "worker": "hackdev", "webhookConfigured": true, "webhookValid": true, "hint": null }
+```
+
+- `webhookConfigured: false` → the secret is not bound to this Worker (wrong Worker, build variable instead of runtime secret, or never set).
+- `webhookValid: false` → a value is bound but it is not a Discord webhook URL.
+
+**Secret set in the dashboard but missing from `wrangler secret list`** — it lives on a different Worker. `wrangler.jsonc` deploys a Worker named `hackdev`; either rename it to match the Worker that serves the domain, or add the same secret to that Worker.
+
+**"The waitlist endpoint is not running here"** — the page is served by a plain static server with no Worker behind it. Use `npx wrangler dev`.
 
 Preserve these files and paths when deploying:
 

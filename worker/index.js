@@ -32,6 +32,10 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
+    if (url.pathname === '/api/health') {
+      return handleHealth(request, env);
+    }
+
     if (url.pathname === '/api/waitlist') {
       return handleWaitlist(request, env, ctx);
     }
@@ -47,20 +51,52 @@ export default {
   }
 };
 
+/** Reports whether the Worker can see its Discord secret. Never echoes it. */
+function handleHealth(request, env) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return json({ ok: false, error: 'Method not allowed.' }, 405, { Allow: 'GET, HEAD' });
+  }
+
+  const webhook = webhookUrl(env);
+  const configured = Boolean(String(env.DISCORD_WEBHOOK || '').trim());
+  return json(
+    {
+      ok: true,
+      worker: 'hackdev',
+      webhookConfigured: configured,
+      webhookValid: Boolean(webhook),
+      hint: webhook
+        ? null
+        : configured
+          ? 'DISCORD_WEBHOOK is bound but is not a Discord webhook URL. Re-run: wrangler secret put DISCORD_WEBHOOK'
+          : 'DISCORD_WEBHOOK is not bound to this Worker. Set it with `wrangler secret put DISCORD_WEBHOOK`, then redeploy.'
+    },
+    200
+  );
+}
+
+/** Returns the webhook URL from the environment, or null if missing/invalid. */
+function webhookUrl(env) {
+  const raw = String(env.DISCORD_WEBHOOK || '').trim();
+  if (!raw) {
+    return null;
+  }
+  return WEBHOOK_PREFIXES.some((prefix) => raw.startsWith(prefix)) ? raw : null;
+}
+
 async function handleWaitlist(request, env, ctx) {
   if (request.method !== 'POST') {
     return json({ ok: false, error: 'Method not allowed.' }, 405, { Allow: 'POST' });
   }
 
-  if (!env.DISCORD_WEBHOOK) {
-    console.error('DISCORD_WEBHOOK secret is not set.');
+  const webhook = webhookUrl(env);
+  if (!webhook) {
+    console.error(
+      env.DISCORD_WEBHOOK
+        ? 'DISCORD_WEBHOOK is set but is not a Discord webhook URL.'
+        : 'DISCORD_WEBHOOK is not bound to this Worker. Run: wrangler secret put DISCORD_WEBHOOK'
+    );
     return json({ ok: false, error: 'Waitlist is not configured yet.' }, 500);
-  }
-
-  const webhook = String(env.DISCORD_WEBHOOK).trim();
-  if (!WEBHOOK_PREFIXES.some((prefix) => webhook.startsWith(prefix))) {
-    console.error('DISCORD_WEBHOOK does not look like a Discord webhook URL.');
-    return json({ ok: false, error: 'Waitlist is misconfigured.' }, 500);
   }
 
   // Same-origin only: blocks other sites from spamming the form on our behalf.
