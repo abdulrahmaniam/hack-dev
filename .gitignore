@@ -17,3 +17,7 @@ node_modules/
 .wrangler/
 .vercel/
 .netlify/
+
+# Private proposals and exports
+*.pdf
+*.docx

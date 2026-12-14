@@ -10,6 +10,8 @@ wrangler.toml
 package.json
 package-lock.json
 node_modules
+*.pdf
+*.docx
 README.md
 AGENTS.md
 context.md

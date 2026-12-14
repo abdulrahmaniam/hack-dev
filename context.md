@@ -27,23 +27,23 @@ HackDev is a one-day, in-person web-development hackathon in Islamabad for peopl
 | Name | HackDev (working name) |
 | Format | One-day, in-person hackathon with a morning workshop |
 | City | Islamabad, Pakistan |
-| Date | **TBD** - must be a Saturday |
-| Hours | 8:00 AM to 8:00 PM |
+| Date | **Saturday, 06 February 2027** (confirmed) |
+| Hours | 10:00 AM to 9:00 PM |
 | Venue | **TBD** - must be a proper event venue, not a 30-seat computer lab |
 | Audience | Open to anyone; designed for students and first-time builders |
 | Cost to attend | Free |
-| Capacity | TBD, capped so every participant gets hands-on help |
-| Registration | Waitlist live; no tickets sold |
+| Capacity | TBD, set by the venue and by mentoring capacity |
+| Registration | Waitlist live now; online registration opens later on a separate page |
 | Sponsors | None confirmed yet; conversations starting |
 | Prizes | Planned; structure and value TBD |
-| Organiser | AbdulRahman, solo |
+| Organiser | AbdulRahman, supported by volunteers |
 | Institutional partner | None. See section 11. |
 
 ## 3. Non-negotiables
 
 These are the lines the organiser will not trade, in any conversation with any partner:
 
-1. **Date and day.** It happens on a Saturday and runs the full day, 8:00 AM to 8:00 PM. Not a weekday, not an evening-only slot, not split across two days.
+1. **Date and day.** Saturday, 06 February 2027, 10:00 AM to 9:00 PM. Not a weekday, not an evening-only slot, not split across two days.
 2. **Venue.** It happens at a proper venue with room for a real cohort, a workshop setup, team workspaces, and a closing session. A 30-seat college computer lab is not the event.
 3. **Participants.** It is open to everyone, not restricted to one institution and not restricted to "first 30 to apply". Beginners from anywhere can attend.
 4. **It is happening.** The event does not depend on any single sponsor, institution, or approval. Partners join it; they do not create it or cancel it.
@@ -61,23 +61,23 @@ Everything not in section 3 is on the table:
 - Sponsor package contents and visibility
 - Photography, video, and recap format
 - Whether the college gets a reserved allocation of seats (see section 11)
-- Schedule blocks, as long as the day still fits 8:00 AM to 8:00 PM
+- Schedule blocks, as long as the day still fits 10:00 AM to 9:00 PM
 
 ## 5. Format and run of show
 
-Single day, 8:00 AM to 8:00 PM.
+Single day, Saturday 06 February 2027, 10:00 AM to 9:00 PM.
 
 | Time | Block |
 |---|---|
-| 08:00–08:45 | Check-in, welcome, icebreaking, team forming |
-| 08:45–10:15 | Web-development crash workshop |
-| 10:15–13:30 | Team work time |
-| 13:30–14:15 | Lunch and prayer break |
-| 14:15–18:00 | Work time continues |
-| 18:00 | Submissions close; ship and deploy |
-| 18:00–18:20 | Peer review and rating |
-| 18:20–19:00 | Winners' showcase and rewards |
-| 19:00–20:00 | Closing ceremony and certificates |
+| 10:00–10:45 | Check-in, welcome, icebreaking, team forming |
+| 10:45–12:15 | Web-development crash workshop |
+| 12:15–14:30 | Team work time |
+| 14:30–15:15 | Lunch and prayer break |
+| 15:15–19:00 | Work time continues |
+| 19:00 | Submissions close; ship and deploy |
+| 19:00–19:20 | Peer review and rating |
+| 19:20–20:00 | Winners' showcase and rewards |
+| 20:00–21:00 | Closing ceremony and certificates |
 
 Notes on the format:
 
@@ -106,7 +106,7 @@ Minimum for the event to work:
 - Washrooms, accessibility, and a workable check-in area
 - Safety basics: capacity limits, exits, and someone responsible on the day
 
-Nice to have: on-site parking, air conditioning, a backup power source, and permission to run until 8:00 PM.
+Nice to have: on-site parking, air conditioning, a backup power source, and permission to run until 9:00 PM.
 
 ## 8. What the event needs (budget categories)
 
@@ -130,6 +130,7 @@ No amounts are decided. Do not invent PKR figures; help build them from real loc
 - In-kind support is matched to the same visibility as cash.
 - Do not promise follower counts, attendance numbers, or media coverage.
 - The ask is a conversation, not a form. Interested sponsors message the organiser directly on WhatsApp.
+- Money is never paid into a personal account. Sponsorship is settled through direct vendor payments or a named local fiscal partner, with every rupee recorded in a ledger and receipts available to sponsors.
 
 ## 10. Rules and participant experience
 
@@ -138,7 +139,9 @@ No amounts are decided. Do not invent PKR figures; help build them from real loc
 - Participants bring a laptop and charger.
 - Certificates are handed out at the closing ceremony.
 - Disqualified participants are asked to leave.
-- Teams form on the day, after the workshop.
+- Teams can form on the day or before it.
+- Under-18 participants need consent from a parent or guardian, collected at registration.
+- A confirmation step closer to the date keeps no-shows from wasting seats.
 
 ## 11. The college conversation
 
@@ -156,7 +159,7 @@ No amounts are decided. Do not invent PKR figures; help build them from real loc
 
 **What can be offered to the college instead:**
 
-- A reserved allocation of seats for their students (for example, 30 seats held for them, inside a larger open event)
+- A reserved allocation of seats for their students (for example, 30 seats held for them, inside a larger open event). This is an internal option, not part of the submitted proposal PDF; only raise it if the college asks.
 - Sponsor-level credit: logo on the site, the stage, and the certificates
 - A session slot or a welcome remark on the day
 - First call on certificates and on introductions to standout participants
@@ -166,14 +169,14 @@ No amounts are decided. Do not invent PKR figures; help build them from real loc
 
 ## 12. Risks and open questions
 
-- **Date and venue are unresolved.** Everything downstream (sponsor asks, printing, promotion) waits on these.
+- **The venue is unresolved.** The date is fixed (Saturday, 06 February 2027, 10:00 AM to 9:00 PM); the venue is the blocker for capacity, printing, promotion, and sponsor asks.
 - **Solo organiser.** Capacity should be set by how many people one person plus volunteers can actually support.
-- **Minors.** If the event is open to anyone, under-18 attendance needs a policy: guardian consent, supervision, and a code of conduct.
+- **Minors.** Policy decided: under-18 participants need consent from a parent or guardian, collected at registration.
 - **Safety.** First aid, exits, and a named responsible person on the day.
-- **No-shows.** A free waitlist will overbook. Plan for a confirmation step closer to the date.
+- **No-shows.** A free list will overbook. Plan for a confirmation step closer to the date.
 - **Sponsor concentration.** Do not let one sponsor become the reason the event can or cannot happen.
 - **Photography consent.** Ask on the registration form or at check-in.
-- **Payments.** If any money moves (sponsorship, prizes), decide who holds it and how it is accounted for before promising anything.
+- **Payments.** Direct vendor payments or a named local fiscal partner. All income and spending recorded in a ledger, with receipts available to sponsors.
 
 ## 13. Voice and tone
 
@@ -185,7 +188,7 @@ No amounts are decided. Do not invent PKR figures; help build them from real loc
 
 ## 14. Facts that must not be invented
 
-- The date and the venue
+- The venue
 - Attendance numbers, capacity, or "expected reach"
 - Sponsor names, commitments, or logos
 - Budget totals or prize values

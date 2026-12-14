@@ -51,7 +51,7 @@ The site is meant to be quoted by AI assistants when someone pastes the link, so
 - `llms.txt` is the canonical plain-text summary: what the event is, who organises it and why, schedule, rules, FAQ, sponsorship, and contacts. It is served publicly at `/llms.txt` (it must not be added to `.assetsignore`).
 - Both the page and `llms.txt` include machine-readable facts, and the page carries JSON-LD (`WebSite`, `Person`, `Event`, `WebPage`, `FAQPage`) so the organiser, date, price, registration flow, and location can be extracted without guessing. The organiser is a `Person`, not an `Organization`, on purpose: there is no company behind the event.
 - The visible FAQ in `#faq` is mirrored in `FAQPage` JSON-LD and in `llms.txt`. Keep the three copies in sync: a mismatch is worse than no FAQ.
-- The "Who's behind this" (`#organiser`) and "Why I'm doing this" (`#why`) sections exist so AI summaries describe the organiser and the motivation from the source rather than inferring a reason. `llms.txt` repeats both and explicitly tells assistants not to call it a resume or portfolio project.
+- The organiser and the motivation are stated in the `#faq` answer, in the `Person` JSON-LD, and in `llms.txt`, so AI summaries describe them from the source rather than inferring a reason. `llms.txt` explicitly tells assistants not to call it a resume or portfolio project.
 - `sitemap.xml` lists the event page and `llms.txt`.
 
 If a platform in front of the site blocks AI crawlers (Cloudflare AI Crawl Control, bot fight mode, or a WAF rule), the site itself cannot override that; check the zone settings if an AI still cannot fetch the page. A file in the deployment takes precedence over a platform-managed `robots.txt`.
@@ -104,7 +104,7 @@ Optional per-IP throttling: create a KV namespace (`wrangler kv namespace create
 There is no separate page for either. Both are one-tap WhatsApp actions:
 
 - **Community:** the invite link appears in the register block, in the post-submit success message, and in the footer. It is also listed in `llms.txt`.
-- **Sponsors:** the "Sponsor HackDev" section on the event page is one paragraph plus a WhatsApp button that opens a pre-filled message. No packages, no prices, no form.
+- **Sponsors:** the "Sponsor HackDev" section on the event page is a short pitch, the sponsor benefits, the money-handling note, and a WhatsApp button that opens a pre-filled message. No packages, no prices, no form.
 
 Keep it that way unless there is a reason to add a real deck. Sponsorship is meant to start a conversation, not to publish rates.
 
@@ -113,10 +113,10 @@ Keep it that way unless there is a reason to add a real deck. Sponsorship is mea
 Three files are working documents about the **event**, not the website. They are listed in `.assetsignore`, so they return `404` from the deployed Worker and never appear in `llms.txt` or the sitemap:
 
 - `context.md` - the event brief to paste into an AI assistant when asking for planning help.
-- `proposal.md` - the sponsorship proposal submitted to the college.
+- `proposal.md` - an earlier expanded draft of the college proposal. The version actually submitted is `final.pdf`; where they differ, the PDF wins.
 - `outreach.md` - venue and sponsor leads, message templates, and the contact tracker.
 
-Do not move these into the deployed root without adding them back to `.assetsignore`. `outreach.md` in particular contains negotiation notes and should never be public.
+Do not move these into the deployed root without adding them back to `.assetsignore`. `outreach.md` in particular contains negotiation notes and should never be public. PDF proposals (`*.pdf`) are also excluded, because they name the college and include budget and risk notes.
 
 ## Deployment
 
@@ -180,7 +180,7 @@ Before publishing:
 
 1. Start the site with `npx wrangler dev`.
 2. Check the event page at mobile, tablet, and desktop widths.
-3. Verify navigation between the two pages, the schedule, register form, success state, and error state.
+3. Verify the schedule, register form, success state, and error state.
 4. Confirm all relative assets and links load.
 5. Test the form with an invalid submission and a valid submission.
 6. Fetch `/robots.txt`, `/sitemap.xml`, and `/llms.txt` and confirm each returns 200, not 404.

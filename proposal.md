@@ -4,13 +4,14 @@
 **From:** AbdulRahman, organiser, HackDev
 **Contact:** WhatsApp +92 326 2842245 · abdulrahmann.tech@gmail.com · https://abdulrahman.im/
 **Date:** 12/14/2026
-**Status:** Draf/t - budget amounts are added once written quotes are in (section 12/)
+**Status:** Earlier expanded draft. The version submitted to the college is `final.pdf` (not deployed). Where they differ, `final.pdf` wins.
+**Budget:** Amounts are added once written quotes are in (section 12).
 
 ---
 
 ## 1. The ask
 
-- HackDev is a one-day, beginner-friendly **web-development hackathon** in Islamabad, on a **Saturday**, **8:00 AM to 8:00 PM**.
+- HackDev is a one-day, beginner-friendly **web-development hackathon** in Islamabad, on **Saturday, 06 February 2027**, **10:00 AM to 9:00 PM**.
 - It is **free** and **open to anyone**, and it already has a live event page, a waitlist, and a community group.
 - I am the sole organiser. **I am not asking the college to host it, run it, staff it, or take responsibility for it.**
 - I am asking [College name] to **sponsor** it - prizes, food, printing, certificates, or the venue, whichever is simplest internally.
@@ -23,7 +24,7 @@
 
 HackDev is a one-day hackathon where every participant walks in with nothing and walks out with a personal portfolio website that is live on the internet.
 
-The morning is a crash workshop on the basics of modern web development. The rest of the day is building, with organisers and volunteer mentors on the floor. By 6:00 PM submissions close, the room reviews each other's work, and the evening ends with a showcase, prizes, and certificates.
+The morning is a crash workshop on the basics of modern web development. The rest of the day is building, with organisers and volunteer mentors on the floor. By 7:00 PM submissions close, the room reviews each other's work, and the evening ends with a showcase, prizes, and certificates.
 
 It is not a competitive programming contest and it is not an advanced event. It is the first real project most attendees will ever ship.
 
@@ -46,19 +47,19 @@ It is not a competitive programming contest and it is not an advanced event. It 
 
 ## 4. The day
 
-Saturday, 8:00 AM to 8:00 PM.
+Saturday, 06 February 2027, 10:00 AM to 9:00 PM.
 
 | Time        | Block                                       |
 | ----------- | ------------------------------------------- |
-| 08:00–08:45 | Check-in, welcome, icebreaker, team forming |
-| 08:45–10:15 | Web-development crash workshop              |
-| 10:15–13:30 | Build time (mentors on the floor)           |
-| 13:30–14:15 | Lunch and prayer break                      |
-| 14:15–18:00 | Build time continues                        |
-| 18:00       | Submissions close; projects deployed live   |
-| 18:00–18:20 | Peer review and rating                      |
-| 18:20–19:00 | Showcase and prizes                         |
-| 19:00–20:00 | Closing ceremony and certificates           |
+| 10:00–10:45 | Check-in, welcome, icebreaker, team forming |
+| 10:45–12:15 | Web-development crash workshop              |
+| 12:15–14:30 | Build time (mentors on the floor)           |
+| 14:30–15:15 | Lunch and prayer break                      |
+| 15:15–19:00 | Build time continues                        |
+| 19:00       | Submissions close; projects deployed live   |
+| 19:00–19:20 | Peer review and rating                      |
+| 19:20–20:00 | Showcase and prizes                         |
+| 20:00–21:00 | Closing ceremony and certificates           |
 
 **Why a full day.** A workshop plus a real build plus judging plus certificates does not fit in three hours. Half-day versions produce half-finished projects, which is the exact outcome the event is trying to prevent.
 
@@ -84,7 +85,7 @@ These four points are fixed. I am stating them up front so the college knows exa
 
 | Commitment                               | Why it is fixed                                                                                                                                                                                          |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Saturday, full day (8:00 AM–8:00 PM)** | The format needs a full day, and Saturday is the only day that works for students, working people, and volunteers.                                                                                       |
+| **Saturday, 06 February 2027, full day (10:00 AM–9:00 PM)** | The format needs a full day, and Saturday is the only day that works for students, working people, and volunteers.                                                                                       |
 | **A proper event venue**                 | The event needs workshop seating, build space, power, reliable internet, a projector, and room for a closing session. A 30-seat computer lab cannot hold the event the sponsors are being asked to fund. |
 | **Open to anyone**                       | Sponsor value depends on reach. An event restricted to one institution is a different, much smaller thing - and much harder to sponsor.                                                                  |
 | **Free for participants**                | This is the whole point. Beginners should not have to pay to find out whether they like building.                                                                                                        |
@@ -128,7 +129,7 @@ Four ways to support it. Any one of them is enough. They can be combined.
 
 ## 9. The 30 seats
 
-This is the part I expect matters most, so it is worth being explicit.
+This is the part I expect matters most, so it is worth being explicit. It is an internal option: the submitted PDF does not include a reserved-seat block, so do not present it as already offered.
 
 The college gets **30 seats reserved inside the event**, allocated however the college prefers: first 30 applicants from the college, or students the department selects. Either way, the allocation is the college's call.
 
@@ -179,7 +180,7 @@ Amounts are deliberately blank until quotes are in. I would rather bring real nu
 
 | Line                             | What determines the cost                        | Quote status |
 | -------------------------------- | ----------------------------------------------- | ------------ |
-| Venue hire (one day, 8:00–20:00) | Capacity, AV, whether it is a community rate    | Pending      |
+| Venue hire (one day, 10:00–21:00) | Capacity, AV, whether it is a community rate    | Pending      |
 | Lunch and refreshments           | Headcount × per-head rate, plus water and tea   | Pending      |
 | Prizes                           | Number of prize categories × value per category | Pending      |
 | Certificates and printing        | Participant count, paper and finish             | Pending      |
@@ -200,18 +201,18 @@ Notes that affect the total honestly:
 
 ## 13. Timeline
 
-The date is not fixed yet. The sequence assumes eight weeks of runway, counted backwards from the event date.
+The date is fixed: Saturday, 06 February 2027. The sequence assumes eight weeks of runway, counted backwards from the event date.
 
 | When           | What                                                                        |
 | -------------- | --------------------------------------------------------------------------- |
 | T−8 weeks      | Venue quotes, sponsor conversations open, college decision                  |
-| T−7 weeks      | Venue confirmed and paid or invoiced; date announced publicly               |
+| T−7 weeks      | Venue confirmed and paid or invoiced; date already announced publicly        |
 | T−6 weeks      | Sponsors confirmed; prizes decided; mentor bench built                      |
 | T−5 weeks      | Registration opens; community and college promotion                         |
 | T−3 weeks      | Printing ordered; certificates designed; safety and minors policy finalised |
 | T−2 weeks      | Volunteer briefing; run of show locked; final headcount confirmed           |
 | T−1 week       | Confirmation calls to every participant; no-show buffer applied             |
-| Event Saturday | 8:00 AM to 8:00 PM                                                          |
+| Event day      | 10:00 AM to 9:00 PM                                                          |
 | T+2 weeks      | Certificates delivered, recap published, sponsor reports sent               |
 
 **Why the college decision is early.** The venue and the prizes are the two lines that need money first, and both need lead time. A decision four weeks out is still workable; two weeks out is not.
@@ -227,9 +228,9 @@ The date is not fixed yet. The sequence assumes eight weeks of runway, counted b
 | **Photography**           | Consent asked at registration; anyone who declines is not photographed                                                                |
 | **Data and privacy**      | The waitlist stores name, email, and date of birth only, used for event communication, handled by the organiser, deletable on request |
 | **No-shows**              | A free list always overbooks; a confirmation step one week out and a small buffer                                                     |
-| **Money**                 | Vendors paid directly or reimbursed against receipts; no cash held informally                                                         |
+| **Money**                 | Direct vendor payments or a named local fiscal partner; every rupee recorded in a ledger, receipts available to sponsors               |
 | **Sponsor concentration** | No single sponsor can make or break the event; the event proceeds on a reduced budget if needed                                       |
-| **Solo organiser**        | Two volunteers confirmed before the date is announced; the run of show is written down so it does not live in one person's head       |
+| **Solo organiser**        | Two volunteers confirmed before promotion starts; the run of show is written down so it does not live in one person's head             |
 | **Venue falling through** | Two backup options kept warm until the event is two weeks away                                                                        |
 
 ---
@@ -258,7 +259,7 @@ If it is easier, I can send the whole thing as a PDF and take questions over Wha
 
 ## Appendix A - one-paragraph version, for email
 
-> I am organising HackDev, a one-day web-development hackathon for beginners in Islamabad on a Saturday, 8:00 AM to 8:00 PM. It is free and open to anyone, and participants leave with a live portfolio website. I am not asking the college to host or run it - I am asking it to sponsor it, in cash or in kind, and in return the college is credited as a sponsor and gets 30 seats reserved for its students, allocated however the department prefers. The event happens either way; I am writing so the college has the option to be part of it. Could we meet for 20 minutes? I will bring written quotes for every budget line so there are no surprises.
+> I am organising HackDev, a one-day web-development hackathon for beginners in Islamabad on Saturday, 06 February 2027, from 10:00 AM to 9:00 PM. It is free and open to anyone, and participants leave with a live portfolio website. I am not asking the college to host or run it - I am asking it to sponsor it, in cash or in kind, and in return the college is credited as a sponsor and gets 30 seats reserved for its students, allocated however the department prefers. The event happens either way; I am writing so the college has the option to be part of it. Could we meet for 20 minutes? I will bring written quotes for every budget line so there are no surprises.
 
 ## Appendix B - what is needed to start
 

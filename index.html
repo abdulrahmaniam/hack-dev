@@ -50,6 +50,8 @@
         "url": "https://hackdev.abdulrahman.im/",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "eventStatus": "https://schema.org/EventScheduled",
+        "startDate": "2027-02-06T10:00:00+05:00",
+        "endDate": "2027-02-06T21:00:00+05:00",
         "isAccessibleForFree": true,
         "location": {
           "@type": "Place",
@@ -84,6 +86,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "When and where is HackDev?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Saturday, 6 February 2027, from 10:00 AM to 9:00 PM. The venue is still being confirmed, and the waitlist hears first."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Who is behind HackDev?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -103,7 +113,7 @@
             "name": "Is this the registration?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. This page is a waitlist, not the registration form. It puts you on the list so you hear the date, venue, and registration link first. Real registration opens later on a separate event page."
+              "text": "No. This page is a waitlist, not the registration form. It puts you on the list so you hear the venue and registration link first. Real registration opens later on a separate event page."
             }
           },
           {
@@ -112,6 +122,30 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. HackDev is built for people who have never shipped a website. Bring a laptop and its charger, and that is it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there an age limit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, but under-18 participants need consent from a parent or guardian. That will be collected when registration opens."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are there prizes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Prizes are planned, but the format and value are not decided yet. Nothing is promised that is not confirmed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many people can attend?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Capacity is not set yet. It depends on the venue and how many mentors we can confirm. A confirmation step closer to the date keeps seats from going to no-shows."
             }
           },
           {
@@ -127,7 +161,7 @@
     ]
   }
   </script>
-  <!-- When the date is confirmed, add "startDate" and "endDate" to the Event above. -->
+  <!-- Date confirmed: Saturday 06 February 2027, 10:00 AM to 9:00 PM (Asia/Karachi). Venue still pending. -->
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -188,7 +222,7 @@
         <dl class="meta-bar">
           <div class="meta-cell">
             <dt>Date</dt>
-            <dd>Feb 2027</dd>
+            <dd>06 Feb 2027</dd>
           </div>
           <div class="meta-cell">
             <dt>Venue</dt>
@@ -196,7 +230,7 @@
           </div>
           <div class="meta-cell meta-cell--hours">
             <dt>Hours</dt>
-            <dd>8:00 AM – 8:00 PM</dd>
+            <dd>10:00 AM – 9:00 PM</dd>
           </div>
           <div class="meta-cell">
             <dt>For</dt>
@@ -207,73 +241,51 @@
             <dd>Free</dd>
           </div>
         </dl>
-        <p class="meta-note">This is a waitlist, not registration. The date, venue, and registration link will be emailed to the list first.</p>
+        <p class="meta-note">This is a waitlist, not registration. The venue and registration link will be emailed to the list first.</p>
 
         <section class="section" id="about" aria-labelledby="about-title">
           <h2 id="about-title">About HackDev</h2>
           <div class="section-body">
             <p>HackDev is a web-development hackathon in Islamabad, open to anyone - students, self-taught beginners, or anyone who just wants a reason to finally build something.
               It is built for people who have never shipped a website before.</p>
-            <p>You will learn the basics of modern web development in the morning, then spend the rest of the day building your own 
+            <p>You will learn the basics of modern web development in the morning, then spend the rest of the day building your own
               personal portfolio. By evening, it goes live on the internet. <strong>No prior coding experience required.</strong></p>
             <p class="callout">You'll leave with your own portfolio built, some coding knowledge and guide to learning and more places to compete.</p>
             <p class="bring"><span>Bring</span> a laptop + charger, and a mind ready to learn and build.</p>
           </div>
         </section>
 
-        <section class="section" id="organiser" aria-labelledby="organiser-title">
-          <h2 id="organiser-title">Who's behind this</h2>
-          <div class="section-body">
-            <p>HackDev is run by one person: <strong>AbdulRahman</strong>, a developer in Islamabad. There is no company behind it, no university department, and no committee. I designed the day, I built this site, I am arranging the venue and the sponsors, and I will be in the room from check-in to the closing ceremony.</p>
-            <p>That is also why this site is this plain. There is no marketing team to make it look bigger than it is, and nobody to pass you to when something goes wrong. If a detail here is wrong or missing, message me and I will fix it.</p>
-            <p class="bring"><span>Find me</span> <a href="https://abdulrahman.im">abdulrahman.im</a> &middot; <a href="https://github.com/abdulrahmaniam">GitHub</a> &middot; <a href="https://wa.me/923262842245">WhatsApp</a></p>
-          </div>
-        </section>
-
-        <section class="section" id="why" aria-labelledby="why-title">
-          <h2 id="why-title">Why I'm doing this</h2>
-          <div class="section-body">
-            <p>Because the gap between "I learned to code" and "I built something" is where almost everyone stops.</p>
-            <p>Most people who try web development get through the tutorials. Then they reach the part where you have to make something of your own and put it in front of other people - and there is no deadline, no room, and nobody to ask when it breaks. So it stays a folder on a laptop. That is not a talent problem. It is a conditions problem.</p>
-            <p class="callout">HackDev is the room, the deadline, and the person to ask.</p>
-            <p>One day, one project, help within arm's reach, and a hard stop at 6 PM. The goal is not a perfect portfolio. It is the moment someone refreshes their own URL and it is actually there.</p>
-            <p>There are almost no free, beginner-level events here where you leave with something deployed, so I am making one. HackDev is not a company, a course, or a product. It is free, and it happens whether or not a sponsor signs. The only thing it is for is the people in the room.</p>
-          </div>
-        </section>
-
         <section class="section" id="schedule" aria-labelledby="schedule-title">
           <h2 id="schedule-title">THE EVENT DAY </h2>
-          <p class="section-lede">8:00 AM to 8:00 PM.</p>
+          <p class="section-lede">10:00 AM to 9:00 PM.</p>
 
           <div class="schedule">
             <div class="schedule-row">
-              <div class="schedule-time">08:00 AM – 08:45 AM</div>
+              <div class="schedule-time">10:00 AM – 10:45 AM</div>
               <div class="schedule-content">
                 <h3>Check-in &amp; Icebreaking</h3>
-                <p>QR check-in, a quick welcome, and speak with everyone attending, form teams and make friends ^_^</p>
+                <p>QR check-in, a quick welcome, a chance to meet everyone, form teams, and make friends ^_^</p>
               </div>
             </div>
 
             <div class="schedule-row">
-              <div class="schedule-time">08:45 AM – 10:15 AM</div>
+              <div class="schedule-time">10:45 AM – 12:15 PM</div>
               <div class="schedule-content">
                 <h3>Web-dev crash workshop</h3>
-                <p>A complete workshop that will give you all the coding and shipping knowledge you require. and tips.</p>
+                <p>A complete workshop with all the coding and shipping knowledge you need, plus tips.</p>
               </div>
             </div>
 
-           
-
             <div class="schedule-row">
-              <div class="schedule-time">10:15AM – 01:30 PM</div>
+              <div class="schedule-time">12:15 PM – 02:30 PM</div>
               <div class="schedule-content">
                 <h3>Work time :)</h3>
-                <p>After the Workshop y'all will get to your teams, and start the projects!!!</p>
+                <p>After the workshop, get into teams (or keep the one you came with) and start building!!!</p>
               </div>
             </div>
 
             <div class="schedule-row">
-              <div class="schedule-time">01:30 PM – 02:15 PM</div>
+              <div class="schedule-time">02:30 PM – 03:15 PM</div>
               <div class="schedule-content">
                 <h3>Lunch &amp; prayer break</h3>
                 <p>Eat & Drink & Pray if you want to.. otherwise be LOCKED INN 💻</p>
@@ -281,7 +293,7 @@
             </div>
 
             <div class="schedule-row">
-              <div class="schedule-time">02:15 PM – 06:00 PM</div>
+              <div class="schedule-time">03:15 PM – 07:00 PM</div>
               <div class="schedule-content">
                 <h3>Work time :) *2</h3>
                 <p>Get back to your desks and complete your projects</p>
@@ -289,15 +301,15 @@
             </div>
 
             <div class="schedule-row">
-              <div class="schedule-time">06:00 PM</div>
+              <div class="schedule-time">07:00 PM</div>
               <div class="schedule-content">
                 <h3>Ship &amp; deploy</h3>
-                <p>06 PM is the max time you have until the submissions will close :) so be fast!!! 🏃🏃‍♂️‍➡️</p>
+                <p>7 PM is the deadline for submissions, so be fast!!! 🏃🏃‍♂️‍➡️</p>
               </div>
             </div>
 
             <div class="schedule-row">
-              <div class="schedule-time">06:00 PM – 06:20 PM</div>
+              <div class="schedule-time">07:00 PM – 07:20 PM</div>
               <div class="schedule-content">
                 <h3>Podium & Rating</h3>
                 <p>Review others' projects, rate them, they rate yours</p>
@@ -305,25 +317,24 @@
             </div>
 
             <div class="schedule-row">
-              <div class="schedule-time">06:20 PM – 07:00 PM</div>
+              <div class="schedule-time">07:20 PM – 08:00 PM</div>
               <div class="schedule-content">
-                <h3>Winnerss' project showcase</h3>
+                <h3>Winners' project showcase</h3>
                 <p>The people that win gotta show their projects to everyone :) and get some rewards :D</p>
               </div>
             </div>
 
             <div class="schedule-row">
-              <div class="schedule-time">07:00 PM - 8:00 PM</div>
+              <div class="schedule-time">08:00 PM – 09:00 PM</div>
               <div class="schedule-content">
                 <h3>Closing Ceremony</h3>
                 <p>You can leave if you want... or be there for the closing ceremony (for certificates too)</p>
               </div>
             </div>
 
-      
           </div>
 
-          <p class="schedule-note">Times are fixed.</p>
+          <p class="schedule-note">The day runs 10:00 AM to 9:00 PM; blocks may shift slightly on the day.</p>
           <p class="schedule-note">NO GENERATIVE AI IS ALLOWED <i>or you get disqualified</i></p>
           <p class="schedule-note">YOU CAN ASK FOR HELP ANYTIME <i>incase you dont understand anything</i></p>
           <p class="schedule-note">Disqualified participants will be asked to leave... unfortunately</p>
@@ -332,7 +343,9 @@
         <section class="section" id="sponsors" aria-labelledby="sponsors-title">
           <h2 id="sponsors-title">Sponsor HackDev</h2>
           <div class="section-body">
-            <p>Want your name on the site, the stage, or the prizes? Venue, food, swag, cloud credits, mentors - anything helps, and it keeps the event free for everyone in the room.</p>
+            <p>Want your name on the site, the stage, or the certificates? Venue, food, swag, cloud credits, mentors - anything helps, and it keeps the event free for everyone in the room.</p>
+            <p>Sponsors can cover one line (food, printing, prizes, or the venue) or the whole event. In return: your name and logo on the site, the stage, and the certificates; a mention in the opening and closing; a recap post after the day; and the option to send a mentor or judge.</p>
+            <p>Money is never paid into a personal account. Sponsorship is settled through direct vendor payments or a named local fiscal partner, and every rupee is recorded in a ledger with receipts available to sponsors.</p>
             <div class="hero-actions hero-actions--start">
               <a class="btn" href="https://wa.me/923262842245?text=Hi%2C%20I%27d%20like%20to%20sponsor%20HackDev.%20Can%20we%20talk%3F" target="_blank" rel="noopener">
                 <span>Message me to sponsor</span>
@@ -346,6 +359,10 @@
           <h2 id="faq-title">Questions</h2>
           <div class="faq">
             <div class="faq-item">
+              <h3>When and where is HackDev?</h3>
+              <p>Saturday, 6 February 2027, from 10:00 AM to 9:00 PM. The venue is still being confirmed, and the waitlist hears first.</p>
+            </div>
+            <div class="faq-item">
               <h3>Who is behind HackDev?</h3>
               <p>HackDev is run by AbdulRahman, an independent developer in Islamabad. There is no company, university, or committee behind it, and no sponsor owns it.</p>
             </div>
@@ -355,11 +372,23 @@
             </div>
             <div class="faq-item">
               <h3>Is this the registration?</h3>
-              <p>No. This page is a waitlist, not the registration form. It puts you on the list so you hear the date, venue, and registration link first. Real registration opens later on a separate event page.</p>
+              <p>No. This page is a waitlist, not the registration form. It puts you on the list so you hear the venue and registration link first. Real registration opens later on a separate event page.</p>
             </div>
             <div class="faq-item">
               <h3>Do I need experience or a college ID?</h3>
               <p>No. HackDev is built for people who have never shipped a website. Bring a laptop and its charger, and that is it.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Is there an age limit?</h3>
+              <p>No, but under-18 participants need consent from a parent or guardian. That will be collected when registration opens.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Are there prizes?</h3>
+              <p>Prizes are planned, but the format and value are not decided yet. Nothing is promised that is not confirmed.</p>
+            </div>
+            <div class="faq-item">
+              <h3>How many people can attend?</h3>
+              <p>Capacity is not set yet. It depends on the venue and how many mentors we can confirm. A confirmation step closer to the date keeps seats from going to no-shows.</p>
             </div>
             <div class="faq-item">
               <h3>Is generative AI allowed in projects?</h3>
@@ -371,7 +400,7 @@
         <section class="register" id="register" aria-labelledby="register-title">
           <div class="register-copy">
             <h2 id="register-title">Get on the list</h2>
-            <p>This is a waitlist, not registration. Join it and you will hear the date, venue, and registration link before anyone else.</p>
+            <p>This is a waitlist, not registration. Join it and you will hear the venue and registration link before anyone else.</p>
             <p class="register-alt">Want updates and people to build with? Join the <a href="https://chat.whatsapp.com/EGH9WJm0tx9EIE0uwYXwUB" target="_blank" rel="noopener">WhatsApp community <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>.</p>
             <p class="register-alt">Prefer to lurk? Follow updates on <a href="https://github.com/abdulrahmaniam">GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>.</p>
           </div>
