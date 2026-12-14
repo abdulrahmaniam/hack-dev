@@ -12,5 +12,5 @@ package-lock.json
 node_modules
 README.md
 AGENTS.md
-llms.txt
+context.md
 .github

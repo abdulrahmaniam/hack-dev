@@ -1,6 +1,6 @@
 # HackDev
 
-HackDev is a single-page event website for FIC's first student web-development hackathon. It presents event information, the schedule, and a waitlist registration form.
+HackDev is the event website for a one-day, beginner-friendly web-development hackathon in Islamabad. It presents the event, the schedule, a waitlist form, a WhatsApp community invite, and a sponsor contact link.
 
 **Live site:** https://hackdev.abdulrahman.im/
 
@@ -29,14 +29,27 @@ There is no package manager or frontend build step. The Cloudflare Worker in `wo
 |       `-- Excalifont-Regular.woff2
 |-- worker/
 |   `-- index.js
+|-- robots.txt
+|-- sitemap.xml
+|-- llms.txt
 |-- wrangler.jsonc
 |-- .assetsignore
 |-- .env.example
 |-- AGENTS.md
-|-- llms.txt
 `-- .github/
     `-- copilot-instructions.md
 ```
+
+## Machine-readable content
+
+The site is meant to be quoted by AI assistants when someone pastes the link, so it ships explicit permission and structured facts:
+
+- `robots.txt` allows search and AI agents (GPTBot, ChatGPT-User, ClaudeBot, Claude-User, PerplexityBot, CCBot, and others) and sets `Content-Signal: search=yes, ai-input=yes, ai-train=yes`.
+- `llms.txt` is the canonical plain-text summary: what the event is, schedule, rules, FAQ, sponsorship, and contacts. It is served publicly at `/llms.txt` (it must not be added to `.assetsignore`).
+- Both the page and `llms.txt` include machine-readable facts, and the page carries JSON-LD (`WebSite`, `Organization`, `Event`, `WebPage`) so dates, price, and location can be extracted without guessing.
+- `sitemap.xml` lists the event page and `llms.txt`.
+
+If a platform in front of the site blocks AI crawlers (Cloudflare AI Crawl Control, bot fight mode, or a WAF rule), the site itself cannot override that; check the zone settings if an AI still cannot fetch the page. A file in the deployment takes precedence over a platform-managed `robots.txt`.
 
 ## Local development
 
@@ -66,8 +79,8 @@ The waitlist form collects:
 - Name
 - Email
 - Date of birth
-- College ID
-- Grade or section
+- School, college, or workplace (optional)
+- Grade, year, or role (optional)
 
 Submission state and basic client-side spam protection are handled in `js/main.js`. The browser posts to `/api/waitlist`; that route is implemented in `worker/index.js`, which validates the input and forwards a Discord embed.
 
@@ -80,6 +93,15 @@ wrangler secret put DISCORD_WEBHOOK
 For local development against the real webhook, copy `.env.example` to `.env` and fill it in. `.env` is git-ignored and excluded from uploaded assets by `.assetsignore`. `.env` is **local only** — `wrangler deploy` does not turn it into a secret.
 
 Optional per-IP throttling: create a KV namespace (`wrangler kv namespace create RATE_LIMIT`), add the binding to `wrangler.jsonc`, and the worker limits each IP to 5 submissions a minute.
+
+## Community and sponsors
+
+There is no separate page for either. Both are one-tap WhatsApp actions:
+
+- **Community:** the invite link appears in the register block, in the post-submit success message, and in the footer. It is also listed in `llms.txt`.
+- **Sponsors:** the "Sponsor HackDev" section on the event page is one paragraph plus a WhatsApp button that opens a pre-filled message. No packages, no prices, no form.
+
+Keep it that way unless there is a reason to add a real deck. Sponsorship is meant to start a conversation, not to publish rates.
 
 ## Deployment
 
@@ -128,6 +150,9 @@ Preserve these files and paths when deploying:
 - `js/main.js`
 - `assets/favicon.svg`
 - `assets/fonts/Excalifont-Regular.woff2`
+- `robots.txt`
+- `sitemap.xml`
+- `llms.txt`
 - `worker/index.js`
 - `wrangler.jsonc`
 - `.assetsignore`
@@ -138,9 +163,10 @@ Configure the production domain to match the canonical URL in `index.html`.
 
 Before publishing:
 
-1. Start a local server.
-2. Check the page at mobile, tablet, and desktop widths.
-3. Verify the navigation, schedule, register form, success state, and error state.
+1. Start the site with `npx wrangler dev`.
+2. Check the event page at mobile, tablet, and desktop widths.
+3. Verify navigation between the two pages, the schedule, register form, success state, and error state.
 4. Confirm all relative assets and links load.
 5. Test the form with an invalid submission and a valid submission.
-6. Check the browser console for JavaScript errors.
+6. Fetch `/robots.txt`, `/sitemap.xml`, and `/llms.txt` and confirm each returns 200, not 404.
+7. Check the browser console for JavaScript errors.

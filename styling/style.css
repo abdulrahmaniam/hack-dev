@@ -468,6 +468,11 @@ button:focus-visible {
   margin-top: 26px;
 }
 
+.hero-actions--start {
+  justify-content: flex-start;
+  margin-top: 18px;
+}
+
 /* ---------- Buttons ---------- */
 
 .btn {
@@ -860,6 +865,20 @@ button:focus-visible {
   color: var(--text2);
   font-size: 0.95rem;
   line-height: 1.6;
+}
+
+.form-success-community a {
+  display: inline-block;
+  margin-top: 10px;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--text2);
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.form-success-community a:hover {
+  border-bottom-color: var(--btn);
+  color: var(--btn);
 }
 
 /* ---------- 404 ---------- */

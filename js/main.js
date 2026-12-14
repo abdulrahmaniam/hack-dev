@@ -15,6 +15,7 @@
   // secret. No credentials live in this file or anywhere else the browser
   // can read.
   var ENDPOINT = '/api/waitlist';
+  var COMMUNITY_URL = 'https://chat.whatsapp.com/EGH9WJm0tx9EIE0uwYXwUB';
   var MIN_GAP = 30000;
 
   var button = form.querySelector('button[type="submit"]');
@@ -53,8 +54,18 @@
     var copy = document.createElement('p');
     copy.textContent = 'I’ll send the date, venue, and next steps to your email.';
 
+    var community = document.createElement('p');
+    community.className = 'form-success-community';
+    var communityLink = document.createElement('a');
+    communityLink.href = COMMUNITY_URL;
+    communityLink.target = '_blank';
+    communityLink.rel = 'noopener';
+    communityLink.textContent = 'Join the WhatsApp community while you wait';
+    community.appendChild(communityLink);
+
     success.appendChild(title);
     success.appendChild(copy);
+    success.appendChild(community);
     form.replaceWith(success);
     success.focus();
   }
@@ -81,7 +92,7 @@
     var name = String(data.get('name') || '').trim();
     var email = String(data.get('email') || '').trim();
     var dobValue = String(data.get('dob') || '').trim();
-    var collegeId = String(data.get('college_id') || '').trim();
+    var affiliation = String(data.get('affiliation') || '').trim();
     var grade = String(data.get('grade') || '').trim();
 
     if (!name || !email) {
@@ -105,7 +116,7 @@
       name: name,
       email: email,
       dob: dobValue,
-      college_id: collegeId,
+      affiliation: affiliation,
       grade: grade
     };
 

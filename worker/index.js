@@ -22,8 +22,8 @@ const FIELDS = [
   { key: 'name', label: 'Name', max: 80, required: true, inline: true },
   { key: 'email', label: 'Email', max: 120, required: true, inline: true },
   { key: 'dob', label: 'Date of birth', max: 10, required: true, inline: true, type: 'date' },
-  { key: 'college_id', label: 'College ID', max: 40, required: true, inline: true },
-  { key: 'grade', label: 'Grade / section', max: 40, required: false, inline: true }
+  { key: 'affiliation', label: 'School / college / workplace', max: 80, required: false, inline: true },
+  { key: 'grade', label: 'Grade / year / role', max: 40, required: false, inline: true }
 ];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
