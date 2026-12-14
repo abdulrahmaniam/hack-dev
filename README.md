@@ -77,16 +77,16 @@ The site is meant to be quoted by AI assistants when someone pastes the link, so
 
 The wordmark is derived from a friend's square artwork, kept at `assets/HACKDEV.jpeg` (excluded from deployment). The derived assets:
 
-- `assets/brand/hackdev-wordmark.png` - transparent HACK/DEV wordmark used in the page header and cards.
-- `assets/og/hackdev-og.png` - 1200x630 Open Graph and Twitter card.
-- `assets/og/hackdev-banner.png` - 1500x500 banner for X and LinkedIn profile headers.
+- `assets/brand/hackdev-wordmark.png` - transparent HACK/DEV wordmark used in the page header.
+- `assets/og/hackdev-og.png` - 1200x630 Open Graph and Twitter card: the supplied artwork cropped to size, wordmark only.
+- `assets/og/hackdev-banner.png` - 1500x500 banner for X and LinkedIn profile headers, same crop, wordmark only.
 - `assets/icons/` - HD monogram favicon (SVG + PNG), Apple touch icon, 192/512 app icons, and a maskable icon.
 - `favicon.ico` - multi-size fallback at the site root.
 - `site.webmanifest` - install metadata and icon set.
 
-Every page sets `og:image`/`twitter:image` to the absolute `hackdev-og.png` URL, and icons use paths relative to that page. `brand/` holds the source HTML for the cards and `build-icons.py` for the icon set; `.assetsignore` keeps the folder out of deployment.
+Every page sets `og:image`/`twitter:image` to the absolute `hackdev-og.png` URL, and icons use paths relative to that page. `brand/` holds the image build scripts; `.assetsignore` keeps the folder out of deployment.
 
-To regenerate the icons, run `python brand/build-icons.py`. To change a social card, edit `brand/og-card.html` (1200x630) or `brand/social-banner.html` (1500x500) and take a screenshot at that size with the embedded font loaded.
+To regenerate the icons, run `python brand/build-icons.py`. To recrop the social images from the source artwork, run `python brand/crop-social.py`. Both social images are plain crops: no added text, borders, or overlays.
 
 If a platform in front of the site blocks AI crawlers (Cloudflare AI Crawl Control, bot fight mode, or a WAF rule), the site itself cannot override that; check the zone settings if an AI still cannot fetch the page. A file in the deployment takes precedence over a platform-managed `robots.txt`.
 
@@ -148,9 +148,11 @@ Optional per-IP throttling: create a KV namespace (`wrangler kv namespace create
 - Time before the event (host team only)
 - Past experience (optional)
 - Link (optional)
-- Parent or guardian name, phone, and consent (required only if under 18)
+- Parent or guardian name, phone, email, and consent (shown only when the date of birth makes the applicant under 18)
 
-**Published age policy:** applications are open to ages 13–18. Under-18 applicants must add a parent or guardian's name and phone and confirm consent. There is no published upper preference beyond the 13–18 range; selection is handled privately.
+**Published age policy:** applications are open to ages 13–18. Under-18 applicants must add a parent or guardian's name, phone, and email, and confirm consent. There is no published upper preference beyond the 13–18 range; selection is handled privately.
+
+The guardian section stays hidden until a date of birth is entered that makes the applicant under 18. At 18 it stays hidden and its fields are disabled and cleared.
 
 The browser posts to `/api/apply` with `type: "host"` or `type: "volunteer"`. The Worker re-checks the date of birth, the 13–18 range, guardian details for minors, and the same-origin/honeypot rules, then forwards a Discord embed using the same `DISCORD_WEBHOOK` secret as the waitlist. No second webhook is needed.
 
@@ -243,8 +245,8 @@ Before publishing:
 1. Start the site with `npx wrangler dev`.
 2. Check the event page at mobile, tablet, and desktop widths.
 3. Verify the schedule, register form, success state, and error state.
-4. Open `/host/` and `/volunteer/`; check the age policy, the form fields, and that the guardian block appears for under-18 dates and hides for 18.
-5. Submit both application forms with valid data and confirm the success state. Try an out-of-range date and a missing guardian detail to confirm the errors.
+4. Open `/host/` and `/volunteer/`; check the age policy and that the guardian block stays hidden until an under-18 date of birth is entered, then hides again at 18.
+5. Submit both application forms with valid data and confirm the success state. Try an out-of-range date and missing guardian details (name, phone, email, consent) to confirm the errors.
 6. Confirm all relative assets and links load, including the header wordmark, favicon, and `site.webmanifest`.
 7. Fetch `/assets/og/hackdev-og.png` and confirm it is exactly 1200x630; check the Open Graph and Twitter tags point at it.
 8. Fetch `/robots.txt`, `/sitemap.xml`, and `/llms.txt` and confirm each returns 200, not 404.

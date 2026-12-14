@@ -18,6 +18,7 @@
   var guardian = form.querySelector('[data-guardian]');
   var guardianName = form.querySelector('[name="guardianName"]');
   var guardianPhone = form.querySelector('[name="guardianPhone"]');
+  var guardianEmail = form.querySelector('[name="guardianEmail"]');
   var consent = form.querySelector('[name="consent"]');
   var defaultLabel = button ? button.textContent : 'Send application';
 
@@ -57,21 +58,22 @@
     return dob ? ageFromDob(dob.value) : null;
   }
 
-  function setGuardianVisible(visible, required) {
+  function setGuardianVisible(visible, required, clear) {
     if (!guardian) {
       return;
     }
     guardian.hidden = !visible;
-    [guardianName, guardianPhone, consent].forEach(function (field) {
+    [guardianName, guardianPhone, guardianEmail, consent].forEach(function (field) {
       if (!field) {
         return;
       }
       field.disabled = !visible;
       field.required = visible && required;
     });
-    if (!visible) {
+    if (!visible && clear) {
       if (guardianName) guardianName.value = '';
       if (guardianPhone) guardianPhone.value = '';
+      if (guardianEmail) guardianEmail.value = '';
       if (consent) consent.checked = false;
     }
   }
@@ -79,14 +81,15 @@
   function syncGuardian() {
     var age = currentAge();
     if (age === null) {
-      setGuardianVisible(true, false);
+      // Hide while the date is incomplete, but keep anything already typed.
+      setGuardianVisible(false, false, false);
       return;
     }
     if (age >= 18) {
-      setGuardianVisible(false, false);
+      setGuardianVisible(false, false, true);
       return;
     }
-    setGuardianVisible(true, true);
+    setGuardianVisible(true, true, false);
   }
 
   function syncAgeValidity() {
@@ -182,12 +185,19 @@
     syncGuardian();
 
     if (minor) {
-      if (!guardianName.value.trim() || !guardianPhone.value.trim() || !consent.checked) {
-        setNote('Add your parent or guardian’s name and phone, and confirm they agree.', 'error');
+      if (
+        !guardianName.value.trim() ||
+        !guardianPhone.value.trim() ||
+        !guardianEmail.value.trim() ||
+        !consent.checked
+      ) {
+        setNote('Add your parent or guardian’s name, phone, and email, and confirm they agree.', 'error');
         if (!guardianName.value.trim()) {
           guardianName.reportValidity();
         } else if (!guardianPhone.value.trim()) {
           guardianPhone.reportValidity();
+        } else if (!guardianEmail.value.trim()) {
+          guardianEmail.reportValidity();
         } else {
           consent.reportValidity();
         }
@@ -226,6 +236,7 @@
       link: String(data.get('link') || '').trim(),
       guardianName: minor ? guardianName.value.trim() : '',
       guardianPhone: minor ? guardianPhone.value.trim() : '',
+      guardianEmail: minor ? guardianEmail.value.trim() : '',
       consent: minor ? consent.checked : false
     };
 

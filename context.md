@@ -137,7 +137,7 @@ No amounts are decided. Do not invent PKR figures; help build them from real loc
 ### Team applications
 
 - Host team and volunteer applications are live at `/host/` and `/volunteer/`.
-- Published age policy: both are open to ages 13–18. Applicants under 18 need a parent or guardian's name, phone, and consent on the form. 18-year-olds do not need guardian consent.
+- Published age policy: both are open to ages 13–18. Applicants under 18 need a parent or guardian's name, phone, email, and consent on the form. Those details appear only after a date of birth under 18 is entered. 18-year-olds do not need guardian consent.
 - Any further preference about who the organiser wants on the team is handled privately during selection and is not published on the site.
 
 ## 10. Rules and participant experience

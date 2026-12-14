@@ -53,7 +53,8 @@ const APPLY_FIELDS = [
   { key: 'experience', label: 'Experience', max: 600, required: false, inline: false },
   { key: 'link', label: 'Link', max: 160, required: false, inline: false },
   { key: 'guardianName', label: 'Guardian name', max: 80, required: false, inline: true },
-  { key: 'guardianPhone', label: 'Guardian phone', max: 30, required: false, inline: true }
+  { key: 'guardianPhone', label: 'Guardian phone', max: 30, required: false, inline: true },
+  { key: 'guardianEmail', label: 'Guardian email', max: 120, required: false, inline: true }
 ];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -340,11 +341,17 @@ async function handleApply(request, env, ctx) {
 
   const isMinor = age < APPLY_ADULT_AGE;
   if (isMinor) {
-    if (!values.guardianName || !values.guardianPhone) {
+    if (!values.guardianName || !values.guardianPhone || !values.guardianEmail) {
       return json(
-        { ok: false, error: 'Please add your parent or guardian\u2019s name and phone number.' },
+        {
+          ok: false,
+          error: 'Please add your parent or guardian\u2019s name, phone number, and email.'
+        },
         422
       );
+    }
+    if (!EMAIL_RE.test(values.guardianEmail)) {
+      return json({ ok: false, error: 'That guardian email does not look right.' }, 422);
     }
     if (body.consent !== true) {
       return json({ ok: false, error: 'Please confirm that your parent or guardian agrees.' }, 422);
@@ -352,6 +359,7 @@ async function handleApply(request, env, ctx) {
   } else {
     values.guardianName = '';
     values.guardianPhone = '';
+    values.guardianEmail = '';
   }
 
   if (type === 'volunteer') {
@@ -387,6 +395,7 @@ async function handleApply(request, env, ctx) {
   if (isMinor) {
     fields.push({ name: 'Guardian name', value: clean(values.guardianName), inline: true });
     fields.push({ name: 'Guardian phone', value: clean(values.guardianPhone), inline: true });
+    fields.push({ name: 'Guardian email', value: clean(values.guardianEmail), inline: true });
     fields.push({ name: 'Guardian consent', value: 'Yes', inline: true });
   }
 
