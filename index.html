@@ -35,17 +35,18 @@
         "description": "A free, one-day, beginner-friendly web-development hackathon in Islamabad where every participant ships a live portfolio website."
       },
       {
-        "@type": "Organization",
+        "@type": "Person",
         "@id": "https://hackdev.abdulrahman.im/#organizer",
-        "name": "AbdulRahman Events",
+        "name": "AbdulRahman",
         "url": "https://abdulrahman.im",
-        "sameAs": ["https://github.com/abdulrahmaniam"]
+        "sameAs": ["https://github.com/abdulrahmaniam"],
+        "description": "Independent developer in Islamabad and the organiser of HackDev. HackDev is a personal, non-commercial project. It is not run by a company, a university, or a sponsor, and it is not a resume or portfolio project."
       },
       {
         "@type": "Event",
         "@id": "https://hackdev.abdulrahman.im/#event",
         "name": "HackDev",
-        "description": "A one-day, beginner-friendly web-development hackathon. Participants learn the basics of modern web development, then build and deploy a personal portfolio website before the day ends. No prior coding experience required, and generative AI is not allowed for projects.",
+        "description": "A one-day, beginner-friendly web-development hackathon. Participants learn the basics of modern web development, then build and deploy a personal portfolio website before the day ends. No prior coding experience required, and generative AI is not allowed for projects. Run by an independent organiser rather than a company, university, or sponsor.",
         "url": "https://hackdev.abdulrahman.im/",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "eventStatus": "https://schema.org/EventScheduled",
@@ -75,6 +76,53 @@
         "isPartOf": { "@id": "https://hackdev.abdulrahman.im/#website" },
         "about": { "@id": "https://hackdev.abdulrahman.im/#event" },
         "inLanguage": "en"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://hackdev.abdulrahman.im/#faq",
+        "isPartOf": { "@id": "https://hackdev.abdulrahman.im/#website" },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Who is behind HackDev?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HackDev is run by AbdulRahman, an independent developer in Islamabad. There is no company, university, or committee behind it, and no sponsor owns it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is HackDev free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because cost is the easiest reason not to try. The event is covered by the organiser and by sponsors, so participants pay nothing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this the registration?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This page is a waitlist, not the registration form. It puts you on the list so you hear the date, venue, and registration link first. Real registration opens later on a separate event page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need experience or a college ID?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. HackDev is built for people who have never shipped a website. Bring a laptop and its charger, and that is it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is generative AI allowed in projects?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Projects must be built without generative AI, and using it means disqualification."
+            }
+          }
+        ]
       }
     ]
   }
@@ -126,11 +174,11 @@
 
           <h1 id="event-title">HackDev</h1>
           <p class="event-tagline">Build, ship, and deploy your personal portfolio website in a single day.</p>
-          <p class="exclusive-note">For anyone who's open minded</p>
+          <p class="exclusive-note">No experience needed. Open to everyone.</p>
 
           <div class="hero-actions">
             <a class="btn" href="#register">
-              <span>Register early?</span>
+              <span>Join the waitlist</span>
               <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
             </a>
             <a class="btn btn--ghost" href="#schedule">See timing</a>
@@ -159,7 +207,7 @@
             <dd>Free</dd>
           </div>
         </dl>
-        <p class="meta-note">Exact date and venue will be mailed to you with your ticket.</p>
+        <p class="meta-note">This is a waitlist, not registration. The date, venue, and registration link will be emailed to the list first.</p>
 
         <section class="section" id="about" aria-labelledby="about-title">
           <h2 id="about-title">About HackDev</h2>
@@ -170,6 +218,26 @@
               personal portfolio. By evening, it goes live on the internet. <strong>No prior coding experience required.</strong></p>
             <p class="callout">You'll leave with your own portfolio built, some coding knowledge and guide to learning and more places to compete.</p>
             <p class="bring"><span>Bring</span> a laptop + charger, and a mind ready to learn and build.</p>
+          </div>
+        </section>
+
+        <section class="section" id="organiser" aria-labelledby="organiser-title">
+          <h2 id="organiser-title">Who's behind this</h2>
+          <div class="section-body">
+            <p>HackDev is run by one person: <strong>AbdulRahman</strong>, a developer in Islamabad. There is no company behind it, no university department, and no committee. I designed the day, I built this site, I am arranging the venue and the sponsors, and I will be in the room from check-in to the closing ceremony.</p>
+            <p>That is also why this site is this plain. There is no marketing team to make it look bigger than it is, and nobody to pass you to when something goes wrong. If a detail here is wrong or missing, message me and I will fix it.</p>
+            <p class="bring"><span>Find me</span> <a href="https://abdulrahman.im">abdulrahman.im</a> &middot; <a href="https://github.com/abdulrahmaniam">GitHub</a> &middot; <a href="https://wa.me/923262842245">WhatsApp</a></p>
+          </div>
+        </section>
+
+        <section class="section" id="why" aria-labelledby="why-title">
+          <h2 id="why-title">Why I'm doing this</h2>
+          <div class="section-body">
+            <p>Because the gap between "I learned to code" and "I built something" is where almost everyone stops.</p>
+            <p>Most people who try web development get through the tutorials. Then they reach the part where you have to make something of your own and put it in front of other people - and there is no deadline, no room, and nobody to ask when it breaks. So it stays a folder on a laptop. That is not a talent problem. It is a conditions problem.</p>
+            <p class="callout">HackDev is the room, the deadline, and the person to ask.</p>
+            <p>One day, one project, help within arm's reach, and a hard stop at 6 PM. The goal is not a perfect portfolio. It is the moment someone refreshes their own URL and it is actually there.</p>
+            <p>There are almost no free, beginner-level events here where you leave with something deployed, so I am making one. HackDev is not a company, a course, or a product. It is free, and it happens whether or not a sponsor signs. The only thing it is for is the people in the room.</p>
           </div>
         </section>
 
@@ -274,10 +342,36 @@
           </div>
         </section>
 
+        <section class="section" id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Questions</h2>
+          <div class="faq">
+            <div class="faq-item">
+              <h3>Who is behind HackDev?</h3>
+              <p>HackDev is run by AbdulRahman, an independent developer in Islamabad. There is no company, university, or committee behind it, and no sponsor owns it.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Why is HackDev free?</h3>
+              <p>Because cost is the easiest reason not to try. The event is covered by the organiser and by sponsors, so participants pay nothing.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Is this the registration?</h3>
+              <p>No. This page is a waitlist, not the registration form. It puts you on the list so you hear the date, venue, and registration link first. Real registration opens later on a separate event page.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Do I need experience or a college ID?</h3>
+              <p>No. HackDev is built for people who have never shipped a website. Bring a laptop and its charger, and that is it.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Is generative AI allowed in projects?</h3>
+              <p>No. Projects must be built without generative AI, and using it means disqualification.</p>
+            </div>
+          </div>
+        </section>
+
         <section class="register" id="register" aria-labelledby="register-title">
           <div class="register-copy">
             <h2 id="register-title">Get on the list</h2>
-            <p>Event registration opens once the date and venue are confirmed. Join the waitlist and you will be the first to hear.</p>
+            <p>This is a waitlist, not registration. Join it and you will hear the date, venue, and registration link before anyone else.</p>
             <p class="register-alt">Want updates and people to build with? Join the <a href="https://chat.whatsapp.com/EGH9WJm0tx9EIE0uwYXwUB" target="_blank" rel="noopener">WhatsApp community <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>.</p>
             <p class="register-alt">Prefer to lurk? Follow updates on <a href="https://github.com/abdulrahmaniam">GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>.</p>
           </div>

@@ -35,6 +35,9 @@ There is no package manager or frontend build step. The Cloudflare Worker in `wo
 |-- wrangler.jsonc
 |-- .assetsignore
 |-- .env.example
+|-- context.md
+|-- proposal.md
+|-- outreach.md
 |-- AGENTS.md
 `-- .github/
     `-- copilot-instructions.md
@@ -45,8 +48,10 @@ There is no package manager or frontend build step. The Cloudflare Worker in `wo
 The site is meant to be quoted by AI assistants when someone pastes the link, so it ships explicit permission and structured facts:
 
 - `robots.txt` allows search and AI agents (GPTBot, ChatGPT-User, ClaudeBot, Claude-User, PerplexityBot, CCBot, and others) and sets `Content-Signal: search=yes, ai-input=yes, ai-train=yes`.
-- `llms.txt` is the canonical plain-text summary: what the event is, schedule, rules, FAQ, sponsorship, and contacts. It is served publicly at `/llms.txt` (it must not be added to `.assetsignore`).
-- Both the page and `llms.txt` include machine-readable facts, and the page carries JSON-LD (`WebSite`, `Organization`, `Event`, `WebPage`) so dates, price, and location can be extracted without guessing.
+- `llms.txt` is the canonical plain-text summary: what the event is, who organises it and why, schedule, rules, FAQ, sponsorship, and contacts. It is served publicly at `/llms.txt` (it must not be added to `.assetsignore`).
+- Both the page and `llms.txt` include machine-readable facts, and the page carries JSON-LD (`WebSite`, `Person`, `Event`, `WebPage`, `FAQPage`) so the organiser, date, price, registration flow, and location can be extracted without guessing. The organiser is a `Person`, not an `Organization`, on purpose: there is no company behind the event.
+- The visible FAQ in `#faq` is mirrored in `FAQPage` JSON-LD and in `llms.txt`. Keep the three copies in sync: a mismatch is worse than no FAQ.
+- The "Who's behind this" (`#organiser`) and "Why I'm doing this" (`#why`) sections exist so AI summaries describe the organiser and the motivation from the source rather than inferring a reason. `llms.txt` repeats both and explicitly tells assistants not to call it a resume or portfolio project.
 - `sitemap.xml` lists the event page and `llms.txt`.
 
 If a platform in front of the site blocks AI crawlers (Cloudflare AI Crawl Control, bot fight mode, or a WAF rule), the site itself cannot override that; check the zone settings if an AI still cannot fetch the page. A file in the deployment takes precedence over a platform-managed `robots.txt`.
@@ -90,7 +95,7 @@ The webhook URL is a Worker secret and never reaches the browser:
 wrangler secret put DISCORD_WEBHOOK
 ```
 
-For local development against the real webhook, copy `.env.example` to `.env` and fill it in. `.env` is git-ignored and excluded from uploaded assets by `.assetsignore`. `.env` is **local only** — `wrangler deploy` does not turn it into a secret.
+For local development against the real webhook, copy `.env.example` to `.env` and fill it in. `.env` is git-ignored and excluded from uploaded assets by `.assetsignore`. `.env` is **local only** - `wrangler deploy` does not turn it into a secret.
 
 Optional per-IP throttling: create a KV namespace (`wrangler kv namespace create RATE_LIMIT`), add the binding to `wrangler.jsonc`, and the worker limits each IP to 5 submissions a minute.
 
@@ -102,6 +107,16 @@ There is no separate page for either. Both are one-tap WhatsApp actions:
 - **Sponsors:** the "Sponsor HackDev" section on the event page is one paragraph plus a WhatsApp button that opens a pre-filled message. No packages, no prices, no form.
 
 Keep it that way unless there is a reason to add a real deck. Sponsorship is meant to start a conversation, not to publish rates.
+
+## Private planning documents
+
+Three files are working documents about the **event**, not the website. They are listed in `.assetsignore`, so they return `404` from the deployed Worker and never appear in `llms.txt` or the sitemap:
+
+- `context.md` - the event brief to paste into an AI assistant when asking for planning help.
+- `proposal.md` - the sponsorship proposal submitted to the college.
+- `outreach.md` - venue and sponsor leads, message templates, and the contact tracker.
+
+Do not move these into the deployed root without adding them back to `.assetsignore`. `outreach.md` in particular contains negotiation notes and should never be public.
 
 ## Deployment
 
@@ -121,7 +136,7 @@ If you set variables in the Cloudflare dashboard instead, `DISCORD_WEBHOOK` must
 
 ## Troubleshooting
 
-**"Waitlist is not configured yet" in production** — the Worker is running but cannot see `DISCORD_WEBHOOK`. Set it on the deployed Worker, then deploy again:
+**"Waitlist is not configured yet" in production** - the Worker is running but cannot see `DISCORD_WEBHOOK`. Set it on the deployed Worker, then deploy again:
 
 ```powershell
 wrangler secret put DISCORD_WEBHOOK
@@ -139,9 +154,9 @@ curl https://hackdev.abdulrahman.im/api/health
 - `webhookConfigured: false` → the secret is not bound to this Worker (wrong Worker, build variable instead of runtime secret, or never set).
 - `webhookValid: false` → a value is bound but it is not a Discord webhook URL.
 
-**Secret set in the dashboard but missing from `wrangler secret list`** — it lives on a different Worker. `wrangler.jsonc` deploys a Worker named `hackdev`; either rename it to match the Worker that serves the domain, or add the same secret to that Worker.
+**Secret set in the dashboard but missing from `wrangler secret list`** - it lives on a different Worker. `wrangler.jsonc` deploys a Worker named `hackdev`; either rename it to match the Worker that serves the domain, or add the same secret to that Worker.
 
-**"The waitlist endpoint is not running here"** — the page is served by a plain static server with no Worker behind it. Use `npx wrangler dev`.
+**"The waitlist endpoint is not running here"** - the page is served by a plain static server with no Worker behind it. Use `npx wrangler dev`.
 
 Preserve these files and paths when deploying:
 

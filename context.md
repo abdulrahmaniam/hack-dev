@@ -1,4 +1,4 @@
-# HackDev — Event Brief (context for AI assistants)
+# HackDev - Event Brief (context for AI assistants)
 
 > Internal working document about the **event**, not the website. Last updated 2026-12-14.
 > Paste this whole file into ChatGPT / Claude / whatever when you want help with planning, sponsorship, budgeting, the run-of-show, or copy. It is a source of truth; the website is not.
@@ -27,9 +27,9 @@ HackDev is a one-day, in-person web-development hackathon in Islamabad for peopl
 | Name | HackDev (working name) |
 | Format | One-day, in-person hackathon with a morning workshop |
 | City | Islamabad, Pakistan |
-| Date | **TBD** — must be a Saturday |
+| Date | **TBD** - must be a Saturday |
 | Hours | 8:00 AM to 8:00 PM |
-| Venue | **TBD** — must be a proper event venue, not a 30-seat computer lab |
+| Venue | **TBD** - must be a proper event venue, not a 30-seat computer lab |
 | Audience | Open to anyone; designed for students and first-time builders |
 | Cost to attend | Free |
 | Capacity | TBD, capped so every participant gets hands-on help |
@@ -152,7 +152,7 @@ No amounts are decided. Do not invent PKR figures; help build them from real loc
 >
 > The date, the format, and who can attend are already decided: a Saturday, a full day, open to everyone. Those are not on the table.
 >
-> Everything else is: naming, branding, the workshop, food, capacity, and how the college is credited. If the college can back it on those terms, I'd be glad to have it on board. If it can't, that's fine too — the event is happening either way.
+> Everything else is: naming, branding, the workshop, food, capacity, and how the college is credited. If the college can back it on those terms, I'd be glad to have it on board. If it can't, that's fine too - the event is happening either way.
 
 **What can be offered to the college instead:**
 
