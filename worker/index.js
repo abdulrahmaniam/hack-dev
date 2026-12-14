@@ -26,7 +26,38 @@ const FIELDS = [
   { key: 'grade', label: 'Grade / year / role', max: 40, required: false, inline: true }
 ];
 
+const APPLY_TYPES = {
+  host: {
+    title: 'New HackDev host team application',
+    footer: 'hackdev.abdulrahman.im/host'
+  },
+  volunteer: {
+    title: 'New HackDev volunteer application',
+    footer: 'hackdev.abdulrahman.im/volunteer'
+  }
+};
+
+const APPLY_MIN_AGE = 13;
+const APPLY_MAX_AGE = 18;
+const APPLY_ADULT_AGE = 18;
+
+const APPLY_FIELDS = [
+  { key: 'name', label: 'Name', max: 80, required: true, inline: true },
+  { key: 'email', label: 'Email', max: 120, required: true, inline: true },
+  { key: 'phone', label: 'WhatsApp', max: 30, required: true, inline: true },
+  { key: 'city', label: 'City / area', max: 60, required: false, inline: true },
+  { key: 'dob', label: 'Date of birth', max: 10, required: true, inline: true, type: 'date' },
+  { key: 'availability', label: 'On 6 Feb 2027', max: 40, required: false, inline: true },
+  { key: 'fit', label: 'Best fit', max: 60, required: true, inline: true },
+  { key: 'hours', label: 'Time before the event', max: 40, required: false, inline: true },
+  { key: 'experience', label: 'Experience', max: 600, required: false, inline: false },
+  { key: 'link', label: 'Link', max: 160, required: false, inline: false },
+  { key: 'guardianName', label: 'Guardian name', max: 80, required: false, inline: true },
+  { key: 'guardianPhone', label: 'Guardian phone', max: 30, required: false, inline: true }
+];
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const URL_RE = /^https?:\/\/[^\s]+$/i;
 
 export default {
   async fetch(request, env, ctx) {
@@ -38,6 +69,10 @@ export default {
 
     if (url.pathname === '/api/waitlist') {
       return handleWaitlist(request, env, ctx);
+    }
+
+    if (url.pathname === '/api/apply') {
+      return handleApply(request, env, ctx);
     }
 
     if (url.pathname.startsWith('/api/')) {
@@ -207,15 +242,197 @@ async function handleWaitlist(request, env, ctx) {
   return json({ ok: true }, 200);
 }
 
+async function handleApply(request, env, ctx) {
+  if (request.method !== 'POST') {
+    return json({ ok: false, error: 'Method not allowed.' }, 405, { Allow: 'POST' });
+  }
+
+  const webhook = webhookUrl(env);
+  if (!webhook) {
+    console.error(
+      env.DISCORD_WEBHOOK
+        ? 'DISCORD_WEBHOOK is set but is not a Discord webhook URL.'
+        : 'DISCORD_WEBHOOK is not bound to this Worker. Run: wrangler secret put DISCORD_WEBHOOK'
+    );
+    return json({ ok: false, error: 'Applications are not configured yet.' }, 500);
+  }
+
+  const origin = request.headers.get('Origin');
+  const selfOrigin = new URL(request.url).origin;
+  if (origin && origin !== selfOrigin) {
+    return json({ ok: false, error: 'Forbidden.' }, 403);
+  }
+
+  const contentType = request.headers.get('Content-Type') || '';
+  if (!contentType.toLowerCase().includes('application/json')) {
+    return json({ ok: false, error: 'Expected JSON.' }, 415);
+  }
+
+  const declaredLength = Number(request.headers.get('Content-Length') || 0);
+  if (declaredLength > MAX_BODY_BYTES) {
+    return json({ ok: false, error: 'Payload too large.' }, 413);
+  }
+
+  let raw;
+  try {
+    raw = await request.text();
+  } catch {
+    return json({ ok: false, error: 'Unreadable body.' }, 400);
+  }
+  if (raw.length > MAX_BODY_BYTES) {
+    return json({ ok: false, error: 'Payload too large.' }, 413);
+  }
+
+  let body;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return json({ ok: false, error: 'Malformed JSON.' }, 400);
+  }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return json({ ok: false, error: 'Malformed JSON.' }, 400);
+  }
+
+  if (string(body.website).length > 0) {
+    return json({ ok: true }, 200);
+  }
+
+  const type = string(body.type).trim();
+  const typeConfig = APPLY_TYPES[type];
+  if (!typeConfig) {
+    return json({ ok: false, error: 'Unknown application type.' }, 422);
+  }
+
+  const values = {};
+  for (const field of APPLY_FIELDS) {
+    const value = string(body[field.key]).trim();
+    if (field.required && !value) {
+      if (field.key === 'dob') {
+        return json({ ok: false, error: 'Please add your date of birth.' }, 422);
+      }
+      if (field.key === 'fit') {
+        return json({ ok: false, error: 'Please pick a role.' }, 422);
+      }
+      return json({ ok: false, error: 'Please add your name, email, and WhatsApp number.' }, 422);
+    }
+    if (value.length > field.max) {
+      return json({ ok: false, error: 'One of the fields is too long.' }, 422);
+    }
+    values[field.key] = value;
+  }
+
+  if (!EMAIL_RE.test(values.email)) {
+    return json({ ok: false, error: 'That email address does not look right.' }, 422);
+  }
+
+  if (!isValidDob(values.dob)) {
+    return json({ ok: false, error: 'That date of birth does not look right.' }, 422);
+  }
+
+  const age = ageFromDob(values.dob);
+  if (age === null || age < APPLY_MIN_AGE || age > APPLY_MAX_AGE) {
+    return json({ ok: false, error: 'Applications are open to ages 13 to 18.' }, 422);
+  }
+
+  if (values.link && !URL_RE.test(values.link)) {
+    return json({ ok: false, error: 'That link does not look right.' }, 422);
+  }
+
+  const isMinor = age < APPLY_ADULT_AGE;
+  if (isMinor) {
+    if (!values.guardianName || !values.guardianPhone) {
+      return json(
+        { ok: false, error: 'Please add your parent or guardian\u2019s name and phone number.' },
+        422
+      );
+    }
+    if (body.consent !== true) {
+      return json({ ok: false, error: 'Please confirm that your parent or guardian agrees.' }, 422);
+    }
+  } else {
+    values.guardianName = '';
+    values.guardianPhone = '';
+  }
+
+  if (type === 'volunteer') {
+    values.hours = '';
+  }
+
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  const limited = await isRateLimited(env, ip, ctx, 'apply');
+  if (limited) {
+    return json({ ok: false, error: 'Too many submissions. Try again in a minute.' }, 429, {
+      'Retry-After': String(RATE_WINDOW_SECONDS)
+    });
+  }
+
+  const fields = [
+    { name: 'Name', value: clean(values.name), inline: true },
+    { name: 'Email', value: clean(values.email), inline: true },
+    { name: 'WhatsApp', value: clean(values.phone), inline: true },
+    { name: 'Age', value: String(age), inline: true },
+    { name: 'Date of birth', value: clean(formatDate(values.dob)), inline: true },
+    { name: 'City / area', value: clean(values.city), inline: true },
+    { name: 'On 6 Feb 2027', value: clean(values.availability), inline: true },
+    { name: 'Best fit', value: clean(values.fit), inline: true }
+  ];
+
+  if (type === 'host') {
+    fields.push({ name: 'Time before the event', value: clean(values.hours), inline: true });
+  }
+
+  fields.push({ name: 'Experience', value: clean(values.experience), inline: false });
+  fields.push({ name: 'Link', value: clean(values.link), inline: false });
+
+  if (isMinor) {
+    fields.push({ name: 'Guardian name', value: clean(values.guardianName), inline: true });
+    fields.push({ name: 'Guardian phone', value: clean(values.guardianPhone), inline: true });
+    fields.push({ name: 'Guardian consent', value: 'Yes', inline: true });
+  }
+
+  const payload = {
+    username: 'HackDev Applications',
+    allowed_mentions: { parse: [] },
+    embeds: [
+      {
+        title: typeConfig.title,
+        color: 0x03bd98,
+        fields,
+        timestamp: new Date().toISOString(),
+        footer: { text: typeConfig.footer }
+      }
+    ]
+  };
+
+  try {
+    const response = await fetch(webhook, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(DISCORD_TIMEOUT_MS)
+    });
+
+    if (!response.ok) {
+      console.error('Discord rejected application:', response.status, await response.text());
+      return json({ ok: false, error: 'Could not save your application. Please try again.' }, 502);
+    }
+  } catch (error) {
+    console.error('Discord webhook request failed:', error);
+    return json({ ok: false, error: 'Could not save your application. Please try again.' }, 502);
+  }
+
+  return json({ ok: true }, 200);
+}
+
 /** Best-effort per-IP throttle. Add a RATE_LIMIT KV namespace to enable it. */
-async function isRateLimited(env, ip, ctx) {
+async function isRateLimited(env, ip, ctx, prefix = 'waitlist') {
   const kv = env.RATE_LIMIT;
   if (!kv) {
     return false;
   }
 
   const bucket = Math.floor(Date.now() / (RATE_WINDOW_SECONDS * 1000));
-  const key = `waitlist:${bucket}:${ip}`;
+  const key = `${prefix}:${bucket}:${ip}`;
 
   try {
     const current = Number((await kv.get(key)) || 0);
@@ -254,6 +471,20 @@ function isValidDob(value) {
     today.getUTCDate()
   ).padStart(2, '0')}`;
   return value <= todayIso;
+}
+
+function ageFromDob(value) {
+  if (!isValidDob(value)) {
+    return null;
+  }
+  const [year, month, day] = value.split('-').map(Number);
+  const now = new Date();
+  let age = now.getUTCFullYear() - year;
+  const monthDiff = now.getUTCMonth() - (month - 1);
+  if (monthDiff < 0 || (monthDiff === 0 && now.getUTCDate() < day)) {
+    age -= 1;
+  }
+  return age;
 }
 
 function clean(value) {

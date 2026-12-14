@@ -34,7 +34,8 @@ HackDev is a one-day, in-person web-development hackathon in Islamabad for peopl
 | Cost to attend | Free |
 | Capacity | TBD, set by the venue and by mentoring capacity |
 | Registration | Waitlist live now; online registration opens later on a separate page |
-| Sponsors | None confirmed yet; conversations starting |
+| Host team / volunteers | Applications live on `/host/` and `/volunteer/`; open to ages 13–18, guardian consent required under 18 |
+| Sponsors / collaborators | None confirmed yet; conversations starting |
 | Prizes | Planned; structure and value TBD |
 | Organiser | AbdulRahman, supported by volunteers |
 | Institutional partner | None. See section 11. |
@@ -122,15 +123,22 @@ No amounts are decided. Do not invent PKR figures; help build them from real loc
 - Volunteer expenses and transport
 - Contingency
 
-## 9. Sponsorship model
+## 9. Sponsorship and collaboration model
 
 - Sponsorship is flexible and priced on request. There is no public rate card.
 - Sponsors can fund the whole event or a specific line: venue, food, prizes, swag, cloud credits, printing, or mentoring time.
-- What a sponsor can get: logo on the event site and stage, mentions in the opening and closing, logo on certificates, table space on the day, a recap post, and an introduction to standout participants with their consent.
+- Universities, student communities, and other groups can collaborate without money: send participants, host the room or a workshop, lend mentors or judges, or co-promote. Collaboration is offered on the site as a second path alongside sponsorship.
+- What a sponsor can get: logo on the event site and stage, mentions in the opening and closing, logo on certificates, table space on the day, a recap post, and an introduction to standout participants with their consent. Collaborators get partner credit and a say in how their community joins.
 - In-kind support is matched to the same visibility as cash.
 - Do not promise follower counts, attendance numbers, or media coverage.
-- The ask is a conversation, not a form. Interested sponsors message the organiser directly on WhatsApp.
+- The ask is a conversation, not a form. Interested sponsors and collaborators message the organiser directly on WhatsApp.
 - Money is never paid into a personal account. Sponsorship is settled through direct vendor payments or a named local fiscal partner, with every rupee recorded in a ledger and receipts available to sponsors.
+
+### Team applications
+
+- Host team and volunteer applications are live at `/host/` and `/volunteer/`.
+- Published age policy: both are open to ages 13–18. Applicants under 18 need a parent or guardian's name, phone, and consent on the form. 18-year-olds do not need guardian consent.
+- Any further preference about who the organiser wants on the team is handled privately during selection and is not published on the site.
 
 ## 10. Rules and participant experience
 

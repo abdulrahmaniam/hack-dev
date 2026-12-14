@@ -1,6 +1,6 @@
 # HackDev
 
-HackDev is the event website for a one-day, beginner-friendly web-development hackathon in Islamabad. It presents the event, the schedule, a waitlist form, a WhatsApp community invite, and a sponsor contact link.
+HackDev is the event website for a one-day, beginner-friendly web-development hackathon in Islamabad. It presents the event, the schedule, a waitlist form, a WhatsApp community invite, a combined sponsorship and collaboration contact, and application forms for the host team and volunteers.
 
 **Live site:** https://hackdev.abdulrahman.im/
 
@@ -10,23 +10,42 @@ HackDev is the event website for a one-day, beginner-friendly web-development ha
 - CSS
 - Vanilla JavaScript
 - Excalifont web font
-- Discord webhook integration for waitlist submissions, proxied by a Cloudflare Worker
+- Discord webhook integration for waitlist, host team, and volunteer submissions, proxied by a Cloudflare Worker
 
-There is no package manager or frontend build step. The Cloudflare Worker in `worker/` serves the static files and handles the waitlist endpoint.
+There is no package manager or frontend build step. The Cloudflare Worker in `worker/` serves the static files and handles the `/api/waitlist` and `/api/apply` endpoints.
 
 ## Project structure
 
 ```text
 .
 |-- index.html
+|-- host/
+|   `-- index.html
+|-- volunteer/
+|   `-- index.html
 |-- js/
-|   `-- main.js
+|   |-- main.js
+|   `-- apply.js
 |-- styling/
 |   `-- style.css
 |-- assets/
-|   |-- favicon.svg
+|   |-- brand/
+|   |   `-- hackdev-wordmark.png
+|   |-- icons/
+|   |   |-- favicon.svg
+|   |   |-- apple-touch-icon.png
+|   |   `-- icon-512.png
+|   |-- og/
+|   |   |-- hackdev-og.png
+|   |   `-- hackdev-banner.png
 |   `-- fonts/
 |       `-- Excalifont-Regular.woff2
+|-- favicon.ico
+|-- site.webmanifest
+|-- brand/
+|   |-- build-icons.py
+|   |-- og-card.html
+|   `-- social-banner.html
 |-- worker/
 |   `-- index.js
 |-- robots.txt
@@ -52,13 +71,28 @@ The site is meant to be quoted by AI assistants when someone pastes the link, so
 - Both the page and `llms.txt` include machine-readable facts, and the page carries JSON-LD (`WebSite`, `Person`, `Event`, `WebPage`, `FAQPage`) so the organiser, date, price, registration flow, and location can be extracted without guessing. The organiser is a `Person`, not an `Organization`, on purpose: there is no company behind the event.
 - The visible FAQ in `#faq` is mirrored in `FAQPage` JSON-LD and in `llms.txt`. Keep the three copies in sync: a mismatch is worse than no FAQ.
 - The organiser and the motivation are stated in the `#faq` answer, in the `Person` JSON-LD, and in `llms.txt`, so AI summaries describe them from the source rather than inferring a reason. `llms.txt` explicitly tells assistants not to call it a resume or portfolio project.
-- `sitemap.xml` lists the event page and `llms.txt`.
+- `sitemap.xml` lists the event page, `llms.txt`, and the two application pages.
+
+## Brand and social preview
+
+The wordmark is derived from a friend's square artwork, kept at `assets/HACKDEV.jpeg` (excluded from deployment). The derived assets:
+
+- `assets/brand/hackdev-wordmark.png` - transparent HACK/DEV wordmark used in the page header and cards.
+- `assets/og/hackdev-og.png` - 1200x630 Open Graph and Twitter card.
+- `assets/og/hackdev-banner.png` - 1500x500 banner for X and LinkedIn profile headers.
+- `assets/icons/` - HD monogram favicon (SVG + PNG), Apple touch icon, 192/512 app icons, and a maskable icon.
+- `favicon.ico` - multi-size fallback at the site root.
+- `site.webmanifest` - install metadata and icon set.
+
+Every page sets `og:image`/`twitter:image` to the absolute `hackdev-og.png` URL, and icons use paths relative to that page. `brand/` holds the source HTML for the cards and `build-icons.py` for the icon set; `.assetsignore` keeps the folder out of deployment.
+
+To regenerate the icons, run `python brand/build-icons.py`. To change a social card, edit `brand/og-card.html` (1200x630) or `brand/social-banner.html` (1500x500) and take a screenshot at that size with the embedded font loaded.
 
 If a platform in front of the site blocks AI crawlers (Cloudflare AI Crawl Control, bot fight mode, or a WAF rule), the site itself cannot override that; check the zone settings if an AI still cannot fetch the page. A file in the deployment takes precedence over a platform-managed `robots.txt`.
 
 ## Local development
 
-Run the site through Wrangler so the `/api/waitlist` route exists:
+Run the site through Wrangler so the `/api/waitlist` and `/api/apply` routes exist:
 
 ```powershell
 npx wrangler dev
@@ -66,13 +100,14 @@ npx wrangler dev
 
 Then open the URL Wrangler prints (usually http://localhost:8787). Wrangler reads `.env` automatically, so a filled-in `.env` makes real submissions work locally.
 
-A plain static server (`python -m http.server`) only serves files: it has no `/api/waitlist` route, so submitting the form always fails. That is expected, not a bug.
+A plain static server (`python -m http.server`) only serves files: it has no Worker routes, so submitting any form always fails. That is expected, not a bug.
 
 ## Editing
 
 - Update event content and page structure in `index.html`.
 - Update styles in `styling/style.css`.
 - Update waitlist behavior in `js/main.js`.
+- Update host team and volunteer applications in `js/apply.js`.
 - Keep asset paths relative to their referencing files.
 - Preserve the existing Excalifont, green palette, double-frame layout, and responsive behavior.
 - Preserve keyboard navigation, visible focus styles, semantic landmarks, and form status messages.
@@ -99,14 +134,34 @@ For local development against the real webhook, copy `.env.example` to `.env` an
 
 Optional per-IP throttling: create a KV namespace (`wrangler kv namespace create RATE_LIMIT`), add the binding to `wrangler.jsonc`, and the worker limits each IP to 5 submissions a minute.
 
-## Community and sponsors
+## Host team and volunteer applications
 
-There is no separate page for either. Both are one-tap WhatsApp actions:
+`/host/` and `/volunteer/` are full application pages, not placeholder notices. Both collect:
+
+- Name
+- Email
+- WhatsApp number
+- City or area (optional)
+- Date of birth
+- Availability on 6 February 2027
+- Best-fit role
+- Time before the event (host team only)
+- Past experience (optional)
+- Link (optional)
+- Parent or guardian name, phone, and consent (required only if under 18)
+
+**Published age policy:** applications are open to ages 13–18. Under-18 applicants must add a parent or guardian's name and phone and confirm consent. There is no published upper preference beyond the 13–18 range; selection is handled privately.
+
+The browser posts to `/api/apply` with `type: "host"` or `type: "volunteer"`. The Worker re-checks the date of birth, the 13–18 range, guardian details for minors, and the same-origin/honeypot rules, then forwards a Discord embed using the same `DISCORD_WEBHOOK` secret as the waitlist. No second webhook is needed.
+
+## Community, sponsorship, and collaboration
+
+There is no separate sponsor page. Community and sponsor/collaboration contacts are one-tap WhatsApp actions:
 
 - **Community:** the invite link appears in the register block, in the post-submit success message, and in the footer. It is also listed in `llms.txt`.
-- **Sponsors:** the "Sponsor HackDev" section on the event page is a short pitch, the sponsor benefits, the money-handling note, and a WhatsApp button that opens a pre-filled message. No packages, no prices, no form.
+- **Sponsorship and collaboration:** the "Sponsorship & Collaboration" section on the event page covers both money (sponsor a line or the day) and non-money help (send participants, host the room or a workshop, lend mentors or judges, co-promote), the benefits, the money-handling note, and a single WhatsApp button that opens a pre-filled message about sponsorship or collaboration. No packages, no prices, no form.
 
-Keep it that way unless there is a reason to add a real deck. Sponsorship is meant to start a conversation, not to publish rates.
+Keep sponsor/collaboration as a conversation unless there is a reason to add a real deck. It is meant to start a conversation, not to publish rates.
 
 ## Private planning documents
 
@@ -126,7 +181,7 @@ Deploy with Wrangler:
 wrangler deploy
 ```
 
-`wrangler.jsonc` serves the repository root as static assets (with `.env`, this README, and the worker source excluded via `.assetsignore`) and routes `/api/waitlist` to `worker/index.js`. Set the secret once per environment:
+`wrangler.jsonc` serves the repository root as static assets (with `.env`, this README, and the worker source excluded via `.assetsignore`) and routes `/api/waitlist` and `/api/apply` to `worker/index.js`. Set the secret once per environment:
 
 ```powershell
 wrangler secret put DISCORD_WEBHOOK
@@ -136,7 +191,7 @@ If you set variables in the Cloudflare dashboard instead, `DISCORD_WEBHOOK` must
 
 ## Troubleshooting
 
-**"Waitlist is not configured yet" in production** - the Worker is running but cannot see `DISCORD_WEBHOOK`. Set it on the deployed Worker, then deploy again:
+**"Waitlist is not configured yet" or "Applications are not configured yet" in production** - the Worker is running but cannot see `DISCORD_WEBHOOK`. Set it on the deployed Worker, then deploy again:
 
 ```powershell
 wrangler secret put DISCORD_WEBHOOK
@@ -156,15 +211,22 @@ curl https://hackdev.abdulrahman.im/api/health
 
 **Secret set in the dashboard but missing from `wrangler secret list`** - it lives on a different Worker. `wrangler.jsonc` deploys a Worker named `hackdev`; either rename it to match the Worker that serves the domain, or add the same secret to that Worker.
 
-**"The waitlist endpoint is not running here"** - the page is served by a plain static server with no Worker behind it. Use `npx wrangler dev`.
+**"The waitlist endpoint is not running here" or "The application endpoint is not running here"** - the page is served by a plain static server with no Worker behind it. Use `npx wrangler dev`.
 
 Preserve these files and paths when deploying:
 
 - `index.html`
+- `host/index.html`
+- `volunteer/index.html`
 - `styling/style.css`
 - `js/main.js`
-- `assets/favicon.svg`
+- `js/apply.js`
+- `assets/brand/hackdev-wordmark.png`
+- `assets/icons/`
+- `assets/og/`
 - `assets/fonts/Excalifont-Regular.woff2`
+- `favicon.ico`
+- `site.webmanifest`
 - `robots.txt`
 - `sitemap.xml`
 - `llms.txt`
@@ -181,7 +243,9 @@ Before publishing:
 1. Start the site with `npx wrangler dev`.
 2. Check the event page at mobile, tablet, and desktop widths.
 3. Verify the schedule, register form, success state, and error state.
-4. Confirm all relative assets and links load.
-5. Test the form with an invalid submission and a valid submission.
-6. Fetch `/robots.txt`, `/sitemap.xml`, and `/llms.txt` and confirm each returns 200, not 404.
-7. Check the browser console for JavaScript errors.
+4. Open `/host/` and `/volunteer/`; check the age policy, the form fields, and that the guardian block appears for under-18 dates and hides for 18.
+5. Submit both application forms with valid data and confirm the success state. Try an out-of-range date and a missing guardian detail to confirm the errors.
+6. Confirm all relative assets and links load, including the header wordmark, favicon, and `site.webmanifest`.
+7. Fetch `/assets/og/hackdev-og.png` and confirm it is exactly 1200x630; check the Open Graph and Twitter tags point at it.
+8. Fetch `/robots.txt`, `/sitemap.xml`, and `/llms.txt` and confirm each returns 200, not 404.
+9. Check the browser console for JavaScript errors.

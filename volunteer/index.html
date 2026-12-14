@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer application - HackDev</title>
+  <meta name="description" content="Apply to volunteer at HackDev. Open to ages 13 to 18. Under-18s need a parent or guardian's consent.">
+  <meta name="theme-color" content="#011a0f">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://hackdev.abdulrahman.im/volunteer/">
+  <meta property="og:title" content="Volunteer application - HackDev">
+  <meta property="og:description" content="Help on the day: check-in, setup, floating, photos, food, and mentor support. Open to ages 13–18; under-18s need a parent or guardian's consent.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hackdev.abdulrahman.im/volunteer/">
+  <meta property="og:site_name" content="HackDev">
+  <meta property="og:image" content="https://hackdev.abdulrahman.im/assets/og/hackdev-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HackDev - One day. One live portfolio. Saturday 6 February 2027, Islamabad. Free.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Volunteer application - HackDev">
+  <meta name="twitter:description" content="Help on the day at HackDev. Open to ages 13–18; under-18s need a parent or guardian's consent.">
+  <meta name="twitter:image" content="https://hackdev.abdulrahman.im/assets/og/hackdev-og.png">
+  <meta name="apple-mobile-web-app-title" content="HackDev">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/icons/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preload" href="../assets/fonts/Excalifont-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styling/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page">
+    <div class="page-inner">
+      <header class="site-header">
+        <a class="brand" href="../" aria-label="HackDev home"><img src="../assets/brand/hackdev-wordmark.png" alt="HackDev" width="130" height="28"></a>
+        <a class="header-link" href="../#register">Back to the site</a>
+      </header>
+
+      <main id="main">
+        <section class="apply-page" aria-labelledby="apply-title">
+          <p class="apply-kicker">Volunteer</p>
+          <h1 id="apply-title">Help on the day.</h1>
+          <p class="apply-lede">Volunteers keep the day moving: check-in, setup, floating, photos, food, and making sure nobody is stuck. You need to be in Islamabad on Saturday, 6 February 2027. It is an application, not a commitment.</p>
+          <p class="apply-policy"><strong>Ages 13–18.</strong> If you are under 18, you are very welcome here - a parent or guardian just needs to give consent. Add their details below. If you are 18, leave that section blank.</p>
+
+          <form class="apply-form" data-role="volunteer" action="/api/apply" method="post" aria-describedby="apply-note">
+            <div class="field field--honey" aria-hidden="true">
+              <label for="vol-website">Website</label>
+              <input id="vol-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="field">
+              <label for="vol-name">Name</label>
+              <input id="vol-name" name="name" type="text" placeholder="Your name" autocomplete="name" maxlength="80" required>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="vol-email">Email</label>
+                <input id="vol-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="120" required>
+              </div>
+              <div class="field">
+                <label for="vol-phone">WhatsApp</label>
+                <input id="vol-phone" name="phone" type="tel" placeholder="+92 3xx xxxxxxx" autocomplete="tel" maxlength="30" required>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="vol-city">City / area</label>
+                <input id="vol-city" name="city" type="text" placeholder="Islamabad" autocomplete="address-level2" maxlength="60">
+              </div>
+              <div class="field">
+                <label for="vol-dob">Date of birth</label>
+                <input id="vol-dob" name="dob" type="date" autocomplete="bday" min="1900-01-01" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="vol-when">On 6 Feb 2027</label>
+              <select id="vol-when" name="availability">
+                <option value="">Pick one</option>
+                <option>All day</option>
+                <option>Morning</option>
+                <option>Afternoon</option>
+                <option>Evening</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="vol-fit">Where do you want to help?</label>
+              <select id="vol-fit" name="fit" required>
+                <option value="">Pick one</option>
+                <option>Check-in desk</option>
+                <option>Setup and pack-down</option>
+                <option>Floating / runner</option>
+                <option>Social and photos</option>
+                <option>Food and water</option>
+                <option>Mentor support</option>
+                <option>Anything</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="vol-exp">Anything you've done before</label>
+              <textarea id="vol-exp" name="experience" rows="3" placeholder="Events, clubs, mentoring, design, code - or nothing yet. All fine." maxlength="600"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="vol-link">Link (optional)</label>
+              <input id="vol-link" name="link" type="url" placeholder="GitHub, LinkedIn, portfolio" maxlength="160">
+            </div>
+
+            <div class="guardian-block" data-guardian>
+              <p class="guardian-title">Parent or guardian</p>
+              <p class="guardian-note">Required if you are under 18. If you are 18, leave this section blank.</p>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="vol-guardian-name">Guardian name</label>
+                  <input id="vol-guardian-name" name="guardianName" type="text" placeholder="Their full name" autocomplete="off" maxlength="80">
+                </div>
+                <div class="field">
+                  <label for="vol-guardian-phone">Guardian phone</label>
+                  <input id="vol-guardian-phone" name="guardianPhone" type="tel" placeholder="+92 3xx xxxxxxx" autocomplete="off" maxlength="30">
+                </div>
+              </div>
+
+              <label class="apply-check">
+                <input id="vol-consent" type="checkbox" name="consent">
+                <span>My parent or guardian knows I am applying and agrees to me taking part.</span>
+              </label>
+            </div>
+
+            <button class="btn btn--full" type="submit">Send volunteer application</button>
+            <p class="form-note" id="apply-note" role="status" aria-live="polite">Your details go only to the organiser. I'll reply on WhatsApp.</p>
+            <noscript>
+              <p class="form-note">Enable JavaScript to send this application.</p>
+            </noscript>
+          </form>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Made with 💘 by AbdulRahman</p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="../#sponsors">Sponsor / collaborate</a>
+          <a href="../">Main page</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../js/apply.js" defer></script>
+</body>
+</html>
