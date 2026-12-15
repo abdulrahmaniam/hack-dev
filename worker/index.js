@@ -37,8 +37,6 @@ const APPLY_TYPES = {
   }
 };
 
-const APPLY_MIN_AGE = 13;
-const APPLY_MAX_AGE = 18;
 const APPLY_ADULT_AGE = 18;
 
 const APPLY_FIELDS = [
@@ -331,9 +329,6 @@ async function handleApply(request, env, ctx) {
   }
 
   const age = ageFromDob(values.dob);
-  if (age === null || age < APPLY_MIN_AGE || age > APPLY_MAX_AGE) {
-    return json({ ok: false, error: 'Applications are open to ages 13 to 18.' }, 422);
-  }
 
   if (values.link && !URL_RE.test(values.link)) {
     return json({ ok: false, error: 'That link does not look right.' }, 422);

@@ -34,7 +34,7 @@ HackDev is a one-day, in-person web-development hackathon in Islamabad for peopl
 | Cost to attend | Free |
 | Capacity | TBD, set by the venue and by mentoring capacity |
 | Registration | Waitlist live now; online registration opens later on a separate page |
-| Host team / volunteers | Applications live on `/host/` and `/volunteer/`; open to ages 13–18, guardian consent required under 18 |
+| Host team / volunteers | Applications live on `/host/` and `/volunteer/`; open to all ages, guardian consent required under 18 |
 | Sponsors / collaborators | None confirmed yet; conversations starting |
 | Prizes | Planned; structure and value TBD |
 | Organiser | AbdulRahman, supported by volunteers |
@@ -137,7 +137,7 @@ No amounts are decided. Do not invent PKR figures; help build them from real loc
 ### Team applications
 
 - Host team and volunteer applications are live at `/host/` and `/volunteer/`.
-- Published age policy: both are open to ages 13–18. Applicants under 18 need a parent or guardian's name, phone, email, and consent on the form. Those details appear only after a date of birth under 18 is entered. 18-year-olds do not need guardian consent.
+- Published age policy: both are open to all ages. Applicants under 18 need a parent or guardian's name, phone, email, and consent on the form. Those details appear only after a date of birth under 18 is entered. Applicants aged 18 or older do not need guardian consent.
 - Any further preference about who the organiser wants on the team is handled privately during selection and is not published on the site.
 
 ## 10. Rules and participant experience

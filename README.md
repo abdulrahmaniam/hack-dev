@@ -150,11 +150,11 @@ Optional per-IP throttling: create a KV namespace (`wrangler kv namespace create
 - Link (optional)
 - Parent or guardian name, phone, email, and consent (shown only when the date of birth makes the applicant under 18)
 
-**Published age policy:** applications are open to ages 13–18. Under-18 applicants must add a parent or guardian's name, phone, and email, and confirm consent. There is no published upper preference beyond the 13–18 range; selection is handled privately.
+**Published age policy:** applications are open to all ages. Applicants under 18 must add a parent or guardian's name, phone, and email, and confirm consent; selection is handled privately.
 
-The guardian section stays hidden until a date of birth is entered that makes the applicant under 18. At 18 it stays hidden and its fields are disabled and cleared.
+The guardian section stays hidden until a date of birth is entered that makes the applicant under 18. At 18 or older it stays hidden and its fields are disabled and cleared.
 
-The browser posts to `/api/apply` with `type: "host"` or `type: "volunteer"`. The Worker re-checks the date of birth, the 13–18 range, guardian details for minors, and the same-origin/honeypot rules, then forwards a Discord embed using the same `DISCORD_WEBHOOK` secret as the waitlist. No second webhook is needed.
+The browser posts to `/api/apply` with `type: "host"` or `type: "volunteer"`. The Worker validates the date of birth, guardian details for applicants under 18, and the same-origin/honeypot rules, then forwards a Discord embed using the same `DISCORD_WEBHOOK` secret as the waitlist. No second webhook is needed.
 
 ## Community, sponsorship, and collaboration
 
@@ -245,8 +245,8 @@ Before publishing:
 1. Start the site with `npx wrangler dev`.
 2. Check the event page at mobile, tablet, and desktop widths.
 3. Verify the schedule, register form, success state, and error state.
-4. Open `/host/` and `/volunteer/`; check the age policy and that the guardian block stays hidden until an under-18 date of birth is entered, then hides again at 18.
-5. Submit both application forms with valid data and confirm the success state. Try an out-of-range date and missing guardian details (name, phone, email, consent) to confirm the errors.
+4. Open `/host/` and `/volunteer/`; confirm applications are open to all ages and the guardian block appears only for applicants under 18.
+5. Submit both application forms with valid data, including dates for applicants younger than 13 and older than 18. Confirm under-18 applicants still need guardian details (name, phone, email, consent).
 6. Confirm all relative assets and links load, including the header wordmark, favicon, and `site.webmanifest`.
 7. Fetch `/assets/og/hackdev-og.png` and confirm it is exactly 1200x630; check the Open Graph and Twitter tags point at it.
 8. Fetch `/robots.txt`, `/sitemap.xml`, and `/llms.txt` and confirm each returns 200, not 404.

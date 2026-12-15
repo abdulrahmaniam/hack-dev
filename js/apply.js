@@ -8,8 +8,6 @@
 
   var ENDPOINT = '/api/apply';
   var COMMUNITY_URL = 'https://chat.whatsapp.com/EGH9WJm0tx9EIE0uwYXwUB';
-  var MIN_AGE = 13;
-  var MAX_AGE = 18;
   var MIN_GAP = 30000;
 
   var button = form.querySelector('button[type="submit"]');
@@ -99,10 +97,6 @@
     var age = currentAge();
     if (age === null) {
       dob.setCustomValidity('');
-      return false;
-    }
-    if (age < MIN_AGE || age > MAX_AGE) {
-      dob.setCustomValidity('Applications are open to ages ' + MIN_AGE + '–' + MAX_AGE + '.');
       return false;
     }
     dob.setCustomValidity('');

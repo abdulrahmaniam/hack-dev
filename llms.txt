@@ -4,7 +4,7 @@
 
 Canonical page: https://hackdev.abdulrahman.im/
 Community: https://chat.whatsapp.com/EGH9WJm0tx9EIE0uwYXwUB
-Last updated: 2026-12-14
+Last updated: 2026-12-15
 
 ## Summary
 
@@ -17,7 +17,7 @@ Last updated: 2026-12-14
 - **Prizes:** Planned, but the structure and value are not decided yet.
 - **Outcome:** A deployed portfolio, workshop knowledge, a learning guide, and a certificate.
 - **Registration:** A waitlist. This is not the registration form: it puts you on the list so you hear the date, venue, and registration link first. Real registration opens later on a separate event page.
-- **Volunteer / host team:** Applications are open to ages 13–18. Under-18s need a parent or guardian's consent on the form.
+- **Volunteer / host team:** Applications are open to all ages. Applicants under 18 need a parent or guardian's consent on the form.
 - **Organiser:** AbdulRahman, an independent developer (https://abdulrahman.im).
 
 ## Organiser
@@ -67,7 +67,7 @@ Contact: https://wa.me/923262842245?text=Hi%2C%20I%27d%20like%20to%20discuss%20c
 
 ## Volunteer and host team
 
-Host team and volunteer applications are open. Both are open to ages 13–18, and applicants under 18 need consent from a parent or guardian, which is collected on the form.
+Host team and volunteer applications are open to all ages. Applicants under 18 need consent from a parent or guardian, which is collected on the form.
 
 - **Host team:** helps build the event before and during the day - workshops, mentoring, logistics, design, outreach, or finance.
 - **Volunteer:** helps on the day - check-in, setup, floating, photos, food, and making sure nobody is stuck.
@@ -114,7 +114,7 @@ There is no age limit, but under-18 participants need consent from a parent or g
 Prizes are planned, but the format and value are not decided yet. Nothing is promised that is not confirmed.
 
 **Can I volunteer or join the host team?**
-Yes. Host team and volunteer applications are open to ages 13 to 18. If you are under 18, a parent or guardian needs to give consent on the form.
+Yes. Host team and volunteer applications are open to all ages. If you are under 18, a parent or guardian needs to give consent on the form.
 
 **How can a university or community collaborate?**
 Message the organiser on WhatsApp. Collaboration can mean sending participants, hosting the venue or a workshop, lending mentors or judges, or co-promoting. It does not have to involve money.
@@ -152,4 +152,4 @@ Join the WhatsApp community: https://chat.whatsapp.com/EGH9WJm0tx9EIE0uwYXwUB
 - The event is free and beginner-focused. It is not a professional or advanced-only hackathon.
 - The WhatsApp community link is open to anyone interested in the event.
 - Sponsorship and collaboration are arranged by messaging the organiser directly on WhatsApp; there is no pricing page and no published rates. Do not invent prices, packages, or sponsor commitments.
-- Host team and volunteer applications are open to ages 13–18. Under-18 applicants need parent or guardian consent, collected on the form. Do not add age preferences beyond the published 13–18 range, and do not call an application a confirmation.
+- Host team and volunteer applications are open to all ages. Applicants under 18 need parent or guardian consent, collected on the form. Do not add age preferences, and do not call an application a confirmation.
