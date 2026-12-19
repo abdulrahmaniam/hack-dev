@@ -6,32 +6,48 @@
     year.textContent = new Date().getFullYear();
   }
 
-  var form = document.querySelector('.waitlist');
+  // Reveal sections as they scroll into view. Content stays visible without JS.
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  var reduced =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reveals.length) {
+    if (!('IntersectionObserver' in window) || reduced) {
+      reveals.forEach(function (el) {
+        el.classList.add('is-in');
+      });
+    } else {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+      );
+      reveals.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+  }
+
+  var form = document.querySelector('.reg-form');
   if (!form) {
     return;
   }
 
-  // Submissions go to the Worker route, which holds the Discord webhook in a
+  // Sign-ups go to the Worker route, which holds the Discord webhook in a
   // secret. No credentials live in this file or anywhere else the browser
   // can read.
-  var ENDPOINT = '/api/waitlist';
+  var ENDPOINT = '/api/register';
   var COMMUNITY_URL = 'https://chat.whatsapp.com/EGH9WJm0tx9EIE0uwYXwUB';
   var MIN_GAP = 30000;
 
   var button = form.querySelector('button[type="submit"]');
   var note = document.getElementById('form-note');
-  var defaultLabel = button ? button.textContent : 'Join the waitlist';
-
-  var dob = form.querySelector('#dob');
-  if (dob) {
-    var today = new Date();
-    dob.max =
-      today.getFullYear() +
-      '-' +
-      String(today.getMonth() + 1).padStart(2, '0') +
-      '-' +
-      String(today.getDate()).padStart(2, '0');
-  }
+  var defaultLabel = button ? button.textContent : 'Sign up';
 
   function setNote(message, state) {
     if (!note) {
@@ -49,10 +65,10 @@
 
     var title = document.createElement('p');
     title.className = 'form-success-title';
-    title.textContent = 'You’re on the list.';
+    title.textContent = 'You’re signed up.';
 
     var copy = document.createElement('p');
-    copy.textContent = 'I’ll send the date, venue, and next steps to your email.';
+    copy.textContent = 'I’ll send the venue and next steps to your email.';
 
     var community = document.createElement('p');
     community.className = 'form-success-community';
@@ -84,54 +100,43 @@
       return;
     }
 
+    var email = String(data.get('email') || '').trim();
+
+    if (!email) {
+      setNote('Please add your email.', 'error');
+      form.reportValidity();
+      return;
+    }
+
     if (!form.checkValidity()) {
       form.reportValidity();
       return;
     }
 
-    var name = String(data.get('name') || '').trim();
-    var email = String(data.get('email') || '').trim();
-    var dobValue = String(data.get('dob') || '').trim();
-    var affiliation = String(data.get('affiliation') || '').trim();
-    var grade = String(data.get('grade') || '').trim();
-
-    if (!name || !email) {
-      setNote('Please add your name and email.', 'error');
-      return;
-    }
-
     var last = 0;
     try {
-      last = Number(localStorage.getItem('hackdevWaitlistAt')) || 0;
+      last = Number(localStorage.getItem('hackdevRegisteredAt')) || 0;
     } catch (error) {
       last = 0;
     }
 
     if (Date.now() - last < MIN_GAP) {
-      setNote('You just joined. Give it a minute before trying again.', 'error');
+      setNote('You just signed up. Give it a minute before trying again.', 'error');
       return;
     }
-
-    var payload = {
-      name: name,
-      email: email,
-      dob: dobValue,
-      affiliation: affiliation,
-      grade: grade
-    };
 
     form.dataset.submitting = 'true';
     if (button) {
       button.disabled = true;
-      button.textContent = 'Sending...';
+      button.textContent = 'Signing up...';
     }
-    setNote('Sending your details...', '');
+    setNote('Sending your sign-up...', '');
 
     try {
       var response = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({ email: email })
       });
 
       var result = null;
@@ -147,9 +152,9 @@
           message = result.error;
         } else if (response.status === 404 || response.status === 405 || response.status === 501) {
           message =
-            'The waitlist endpoint is not running here. Locally, use "npx wrangler dev" instead of a plain static server.';
+            'The sign-up endpoint is not running here. Locally, use "npx wrangler dev" instead of a plain static server.';
         } else {
-          message = 'Could not send your details. Check your connection and try again.';
+          message = 'Could not send your sign-up. Check your connection and try again.';
         }
         setNote(message, 'error');
         form.dataset.submitting = 'false';
@@ -161,20 +166,20 @@
       }
 
       try {
-        localStorage.setItem('hackdevWaitlistAt', String(Date.now()));
+        localStorage.setItem('hackdevRegisteredAt', String(Date.now()));
       } catch (error) {
         // Storage can be unavailable in private mode. Submission still worked.
       }
 
       showSuccess();
     } catch (error) {
-      console.error('Waitlist submission failed:', error);
+      console.error('Sign-up submission failed:', error);
       form.dataset.submitting = 'false';
       if (button) {
         button.disabled = false;
         button.textContent = defaultLabel;
       }
-      setNote('Could not send your details. Check your connection and try again.', 'error');
+      setNote('Could not send your sign-up. Check your connection and try again.', 'error');
     }
   });
 })();

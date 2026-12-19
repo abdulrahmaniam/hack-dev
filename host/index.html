@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Host team application - HackDev</title>
   <meta name="description" content="Apply to join the HackDev host team. Open to all ages. Applicants under 18 need a parent or guardian's consent.">
-  <meta name="theme-color" content="#011a0f">
+  <meta name="theme-color" content="#0a0a0c">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hackdev.abdulrahman.im/host/">
   <meta property="og:title" content="Host team application - HackDev">
@@ -28,152 +28,152 @@
   <link rel="icon" href="../assets/icons/favicon-16.png" sizes="16x16" type="image/png">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="../site.webmanifest">
-  <link rel="preload" href="../assets/fonts/Excalifont-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/InstrumentSerif-Italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styling/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="vignette" aria-hidden="true"></div>
 
-  <div class="page">
-    <div class="page-inner">
-      <header class="site-header">
-        <a class="brand" href="../" aria-label="HackDev home"><img src="../assets/brand/hackdev-wordmark.png" alt="HackDev" width="130" height="28"></a>
-      
-      </header>
+  <div class="shell">
+    <header class="apply-top">
+      <a class="apply-brand" href="../" aria-label="HackDev home"><span class="apply-brand-text">HackDev</span></a>
+      <!-- <a class="control-btn is-quiet" href="../">← back to event</a> -->
+    </header>
 
-      <main id="main">
-        <section class="apply-page" aria-labelledby="apply-title">
-          <p class="apply-kicker">Host team</p>
-          <h1 id="apply-title">Help build HackDev.</h1>
-          <p class="apply-lede">Hosts help build the event before and during the day: workshop, mentoring, logistics, design, outreach, or money. More responsibility, a few planning calls, and a piece of the day to lead. It is an application, not a commitment.</p>
-          <p class="apply-policy"> Applicants under 18 need a parent or guardian's name, phone, email, and consent.</p>
+    <main id="main">
+      <section class="apply-page" aria-labelledby="apply-title">
+        <p class="apply-kicker">Host team</p>
+        <h1 id="apply-title">help build HackDev.</h1>
+        <p class="apply-lede">Hosts help build the event before and during the day: workshop, mentoring, logistics, design, outreach, or money. More responsibility, a few planning calls, and a piece of the day to lead. It is an application, not a commitment.</p>
+        <!-- <p class="apply-policy">Open to all ages. Applicants under 18 need a parent or guardian's name, phone, email, and consent.</p> -->
 
-          <form class="apply-form" data-role="host" action="/api/apply" method="post" aria-describedby="apply-note">
-            <div class="field field--honey" aria-hidden="true">
-              <label for="host-website">Website</label>
-              <input id="host-website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
+        <form class="apply-form panel" data-role="host" action="/api/apply" method="post" aria-describedby="apply-note">
+          <div class="field field--honey" aria-hidden="true">
+            <label for="host-website">Website</label>
+            <input id="host-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
 
+          <div class="field">
+            <label for="host-name">Name</label>
+            <input id="host-name" name="name" type="text" placeholder="Your name" autocomplete="name" maxlength="80" required>
+          </div>
+
+          <div class="field-row">
             <div class="field">
-              <label for="host-name">Name</label>
-              <input id="host-name" name="name" type="text" placeholder="Your name" autocomplete="name" maxlength="80" required>
+              <label for="host-email">Email</label>
+              <input id="host-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="120" required>
             </div>
-
-            <div class="field-row">
-              <div class="field">
-                <label for="host-email">Email</label>
-                <input id="host-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="120" required>
-              </div>
-              <div class="field">
-                <label for="host-phone">WhatsApp</label>
-                <input id="host-phone" name="phone" type="tel" placeholder="+92 3xx xxxxxxx" autocomplete="tel" maxlength="30" required>
-              </div>
-            </div>
-
-            <div class="field-row">
-              <div class="field">
-                <label for="host-city">City / area</label>
-                <input id="host-city" name="city" type="text" placeholder="Islamabad" autocomplete="address-level2" maxlength="60">
-              </div>
-              <div class="field">
-                <label for="host-dob">Date of birth</label>
-                <input id="host-dob" name="dob" type="date" autocomplete="bday" min="1900-01-01" required>
-              </div>
-            </div>
-
-            <div class="field-row">
-              <div class="field">
-                <label for="host-when">On 6 Feb 2027</label>
-                <select id="host-when" name="availability">
-                  <option value="">Pick one</option>
-                  <option>All day</option>
-                  <option>Morning</option>
-                  <option>Afternoon</option>
-                  <option>Evening</option>
-                  <option>Before the day only</option>
-                  <option>Not sure yet</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="host-hours">Time before the event</label>
-                <select id="host-hours" name="hours">
-                  <option value="">Pick one</option>
-                  <option>2-3 hours a week</option>
-                  <option>4-6 hours a week</option>
-                  <option>7+ hours a week</option>
-                  <option>Only the event day</option>
-                </select>
-              </div>
-            </div>
-
             <div class="field">
-              <label for="host-fit">Best fit</label>
-              <select id="host-fit" name="fit" required>
+              <label for="host-phone">WhatsApp</label>
+              <input id="host-phone" name="phone" type="tel" placeholder="+92 3xx xxxxxxx" autocomplete="tel" maxlength="30" required>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="host-city">City / area</label>
+              <input id="host-city" name="city" type="text" placeholder="Islamabad" autocomplete="address-level2" maxlength="60">
+            </div>
+            <div class="field">
+              <label for="host-dob">Date of birth</label>
+              <input id="host-dob" name="dob" type="date" autocomplete="bday" min="1900-01-01" required>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="host-when">On 6 Feb 2027</label>
+              <select id="host-when" name="availability">
                 <option value="">Pick one</option>
-                <option>Workshop lead</option>
-                <option>Mentoring</option>
-                <option>Logistics and venue</option>
-                <option>Design and social</option>
-                <option>Sponsorship and outreach</option>
-                <option>Finance and records</option>
-                <option>Photography and video</option>
-                <option>Anything</option>
+                <option>All day</option>
+                <option>Morning</option>
+                <option>Afternoon</option>
+                <option>Evening</option>
+                <option>Before the day only</option>
+                <option>Not sure yet</option>
               </select>
             </div>
-
             <div class="field">
-              <label for="host-exp">Anything you've done before</label>
-              <textarea id="host-exp" name="experience" rows="3" placeholder="Events, clubs, mentoring, design, code - or nothing yet. All fine." maxlength="600"></textarea>
+              <label for="host-hours">Time before the event</label>
+              <select id="host-hours" name="hours">
+                <option value="">Pick one</option>
+                <option>2-3 hours a week</option>
+                <option>4-6 hours a week</option>
+                <option>7+ hours a week</option>
+                <option>Only the event day</option>
+              </select>
             </div>
+          </div>
 
-            <div class="field">
-              <label for="host-link">Link (optional)</label>
-              <input id="host-link" name="link" type="url" placeholder="GitHub, LinkedIn, portfolio" maxlength="160">
-            </div>
+          <div class="field">
+            <label for="host-fit">Best fit</label>
+            <select id="host-fit" name="fit" required>
+              <option value="">Pick one</option>
+              <option>Workshop lead</option>
+              <option>Mentoring</option>
+              <option>Logistics and venue</option>
+              <option>Design and social</option>
+              <option>Sponsorship and outreach</option>
+              <option>Finance and records</option>
+              <option>Photography and video</option>
+              <option>Anything</option>
+            </select>
+          </div>
 
-            <div class="guardian-block" data-guardian hidden>
-              <p class="guardian-title">Parent or guardian</p>
-              <p class="guardian-note">Because you are under 18, we need a parent or guardian's details. We will only use them to confirm with them.</p>
+          <div class="field">
+            <label for="host-exp">Anything you've done before</label>
+            <textarea id="host-exp" name="experience" rows="3" placeholder="Events, clubs, mentoring, design, code - or nothing yet. All fine." maxlength="600"></textarea>
+          </div>
 
-              <div class="field-row">
-                <div class="field">
-                  <label for="host-guardian-name">Guardian name</label>
-                  <input id="host-guardian-name" name="guardianName" type="text" placeholder="Their full name" autocomplete="off" maxlength="80">
-                </div>
-                <div class="field">
-                  <label for="host-guardian-phone">Guardian phone</label>
-                  <input id="host-guardian-phone" name="guardianPhone" type="tel" placeholder="+92 3xx xxxxxxx" autocomplete="off" maxlength="30">
-                </div>
-              </div>
+          <div class="field">
+            <label for="host-link">Link (optional)</label>
+            <input id="host-link" name="link" type="url" placeholder="GitHub, LinkedIn, portfolio" maxlength="160">
+          </div>
 
+          <div class="guardian-block" data-guardian hidden>
+            <p class="guardian-title">Parent or guardian</p>
+            <p class="guardian-note">Because you are under 18, we need a parent or guardian's details. We will only use them to confirm with them.</p>
+
+            <div class="field-row">
               <div class="field">
-                <label for="host-guardian-email">Guardian email</label>
-                <input id="host-guardian-email" name="guardianEmail" type="email" placeholder="them@example.com" autocomplete="off" maxlength="120">
+                <label for="host-guardian-name">Guardian name</label>
+                <input id="host-guardian-name" name="guardianName" type="text" placeholder="Their full name" autocomplete="off" maxlength="80">
               </div>
-
-              <label class="apply-check">
-                <input id="host-consent" type="checkbox" name="consent">
-                <span>My parent or guardian knows I am applying and agrees to me taking part.</span>
-              </label>
+              <div class="field">
+                <label for="host-guardian-phone">Guardian phone</label>
+                <input id="host-guardian-phone" name="guardianPhone" type="tel" placeholder="+92 3xx xxxxxxx" autocomplete="off" maxlength="30">
+              </div>
             </div>
 
-            <button class="btn btn--full" type="submit">Send host team application</button>
-            <p class="form-note" id="apply-note" role="status" aria-live="polite">Your details go only to the organiser. Will be deleted after selections</p>
-            <noscript>
-              <p class="form-note">Enable JavaScript to send this application.</p>
-            </noscript>
-          </form>
-        </section>
-      </main>
+            <div class="field">
+              <label for="host-guardian-email">Guardian email</label>
+              <input id="host-guardian-email" name="guardianEmail" type="email" placeholder="them@example.com" autocomplete="off" maxlength="120">
+            </div>
 
-      <footer class="site-footer">
-        <p>Made with 💘 by AbdulRahman</p>
-        <nav class="footer-links" aria-label="Footer">
-          <a href="../#sponsors">Sponsor / collaborate</a>
-          <a href="../">Main page</a>
-        </nav>
-      </footer>
-    </div>
+            <label class="apply-check">
+              <input id="host-consent" type="checkbox" name="consent">
+              <span>My parent or guardian knows I am applying and agrees to me taking part.</span>
+            </label>
+          </div>
+
+          <button class="control-btn control-btn--full" type="submit">Send host team application</button>
+          <p class="form-note" id="apply-note" role="status" aria-live="polite">Your details go only to the organiser. Will be deleted after selections</p>
+          <noscript>
+            <p class="form-note">Enable JavaScript to send this application.</p>
+          </noscript>
+        </form>
+      </section>
+    </main>
+
+    <footer class="apply-footer">
+      <p>Made with 💘 by AbdulRahman</p>
+      <nav aria-label="Footer">
+        <a href="../#sponsors">Sponsor / collab</a>
+        <!-- <a href="../">Main page</a> -->
+      </nav>
+    </footer>
   </div>
 
   <script src="../js/apply.js" defer></script>

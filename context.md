@@ -1,6 +1,6 @@
 # HackDev - Event Brief (context for AI assistants)
 
-> Internal working document about the **event**, not the website. Last updated 2026-12-14.
+> Internal working document about the **event**, not the website. Last updated 2026-12-19.
 > Paste this whole file into ChatGPT / Claude / whatever when you want help with planning, sponsorship, budgeting, the run-of-show, or copy. It is a source of truth; the website is not.
 
 ---
@@ -18,7 +18,7 @@
 
 ## 1. The event in one paragraph
 
-HackDev is a one-day, in-person web-development hackathon in Islamabad for people who have never shipped a website before. Participants spend the morning learning the basics of modern web development, then the rest of the day building and deploying their own personal portfolio. By the evening it is live on the internet. It is free, open to anyone, and designed so that a complete beginner leaves with something real: a deployed site, a learning path, and a certificate for those who stay to the close.
+HackDev is a one-day, in-person web-development hackathon in Islamabad for teens aged 13 to 18 who have never shipped a website before. Participants spend the morning learning the basics of modern web development, then the rest of the day building and deploying their own personal portfolio. By the evening it is live on the internet. It is free, exclusive to ages 13-18, and designed so that a complete beginner leaves with something real: a deployed site, a learning path, and a certificate for those who stay to the close.
 
 ## 2. Status at a glance
 
@@ -30,10 +30,10 @@ HackDev is a one-day, in-person web-development hackathon in Islamabad for peopl
 | Date | **Saturday, 06 February 2027** (confirmed) |
 | Hours | 10:00 AM to 9:00 PM |
 | Venue | **TBD** - must be a proper event venue, not a 30-seat computer lab |
-| Audience | Open to anyone; designed for students and first-time builders |
+| Audience | Teens aged 13 to 18 on 6 February 2027; designed for students and first-time builders |
 | Cost to attend | Free |
 | Capacity | TBD, set by the venue and by mentoring capacity |
-| Registration | Waitlist live now; online registration opens later on a separate page |
+| Registration | Live on the event page (form at the top); guardian consent collected at registration for ages 13-17 |
 | Host team / volunteers | Applications live on `/host/` and `/volunteer/`; open to all ages, guardian consent required under 18 |
 | Sponsors / collaborators | None confirmed yet; conversations starting |
 | Prizes | Planned; structure and value TBD |
@@ -46,7 +46,7 @@ These are the lines the organiser will not trade, in any conversation with any p
 
 1. **Date and day.** Saturday, 06 February 2027, 10:00 AM to 9:00 PM. Not a weekday, not an evening-only slot, not split across two days.
 2. **Venue.** It happens at a proper venue with room for a real cohort, a workshop setup, team workspaces, and a closing session. A 30-seat college computer lab is not the event.
-3. **Participants.** It is open to everyone, not restricted to one institution and not restricted to "first 30 to apply". Beginners from anywhere can attend.
+3. **Participants.** It is open to any teen aged 13 to 18 on the event date, not restricted to one institution and not restricted to "first 30 to apply". Beginners from anywhere in that age group can attend. Under-18 participants need parent or guardian consent at registration.
 4. **It is happening.** The event does not depend on any single sponsor, institution, or approval. Partners join it; they do not create it or cancel it.
 
 ## 4. Negotiable
@@ -89,9 +89,9 @@ Notes on the format:
 
 ## 6. Audience
 
-- **Primary:** students and first-time builders in Islamabad who have never shipped a website.
-- **Secondary:** self-taught beginners, career switchers, and anyone curious enough to spend a Saturday building.
-- **Not the audience:** experienced developers looking for a competitive hackathon. This is a build-your-first-thing event, not a LeetCode arena.
+- **Primary:** teens aged 13 to 18 in Islamabad who have never shipped a website.
+- **Age rule:** exclusive to ages 13-18 on 6 February 2027, like Hack Club events. Anyone younger than 13 or older than 18 cannot register as a participant.
+- **Not the audience:** experienced developers looking for a competitive hackathon, and adults. This is a build-your-first-thing event for teens, not a LeetCode arena. Adults can still apply for the host team or to volunteer.
 - **Expected size:** TBD. The honest constraint is mentoring capacity, not room size. The cohort should be capped at whatever one organiser plus volunteers can genuinely help.
 - **Attendance numbers:** none yet. Do not quote any.
 
@@ -148,7 +148,9 @@ No amounts are decided. Do not invent PKR figures; help build them from real loc
 - Certificates are handed out at the closing ceremony.
 - Disqualified participants are asked to leave.
 - Teams can form on the day or before it.
-- Under-18 participants need consent from a parent or guardian, collected at registration.
+- HackDev is only for teens aged 13 to 18 on 6 February 2027.
+- Participants aged 13 to 17 need consent from a parent or guardian, collected on the registration form. 18-year-olds do not need guardian details.
+- The registration form collects name, email, date of birth, optional grade/year and school/college, plus guardian name, phone, email, and consent for under-18s. The Worker validates the age range.
 - A confirmation step closer to the date keeps no-shows from wasting seats.
 
 ## 11. The college conversation
@@ -179,7 +181,7 @@ No amounts are decided. Do not invent PKR figures; help build them from real loc
 
 - **The venue is unresolved.** The date is fixed (Saturday, 06 February 2027, 10:00 AM to 9:00 PM); the venue is the blocker for capacity, printing, promotion, and sponsor asks.
 - **Solo organiser.** Capacity should be set by how many people one person plus volunteers can actually support.
-- **Minors.** Policy decided: under-18 participants need consent from a parent or guardian, collected at registration.
+- **Minors.** Policy decided: the event is only for ages 13-18; participants aged 13-17 need consent from a parent or guardian, collected at registration.
 - **Safety.** First aid, exits, and a named responsible person on the day.
 - **No-shows.** A free list will overbook. Plan for a confirmation step closer to the date.
 - **Sponsor concentration.** Do not let one sponsor become the reason the event can or cannot happen.

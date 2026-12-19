@@ -1,7 +1,8 @@
 /**
  * HackDev worker.
  *
- * Serves the static site and proxies waitlist submissions to Discord.
+ * Serves the static site and proxies event registrations and team
+ * applications to Discord.
  * The webhook URL lives in the Worker secret `DISCORD_WEBHOOK` and never
  * reaches the browser.
  *
@@ -18,13 +19,7 @@ const WEBHOOK_PREFIXES = [
   'https://discordapp.com/api/webhooks/'
 ];
 
-const FIELDS = [
-  { key: 'name', label: 'Name', max: 80, required: true, inline: true },
-  { key: 'email', label: 'Email', max: 120, required: true, inline: true },
-  { key: 'dob', label: 'Date of birth', max: 10, required: true, inline: true, type: 'date' },
-  { key: 'affiliation', label: 'School / college / workplace', max: 80, required: false, inline: true },
-  { key: 'grade', label: 'Grade / year / role', max: 40, required: false, inline: true }
-];
+const SIGNUP_EMAIL_MAX = 120;
 
 const APPLY_TYPES = {
   host: {
@@ -66,8 +61,8 @@ export default {
       return handleHealth(request, env);
     }
 
-    if (url.pathname === '/api/waitlist') {
-      return handleWaitlist(request, env, ctx);
+    if (url.pathname === '/api/register') {
+      return handleRegister(request, env, ctx);
     }
 
     if (url.pathname === '/api/apply') {
@@ -118,7 +113,7 @@ function webhookUrl(env) {
   return WEBHOOK_PREFIXES.some((prefix) => raw.startsWith(prefix)) ? raw : null;
 }
 
-async function handleWaitlist(request, env, ctx) {
+async function handleRegister(request, env, ctx) {
   if (request.method !== 'POST') {
     return json({ ok: false, error: 'Method not allowed.' }, 405, { Allow: 'POST' });
   }
@@ -130,7 +125,7 @@ async function handleWaitlist(request, env, ctx) {
         ? 'DISCORD_WEBHOOK is set but is not a Discord webhook URL.'
         : 'DISCORD_WEBHOOK is not bound to this Worker. Run: wrangler secret put DISCORD_WEBHOOK'
     );
-    return json({ ok: false, error: 'Waitlist is not configured yet.' }, 500);
+    return json({ ok: false, error: 'Registration is not configured yet.' }, 500);
   }
 
   // Same-origin only: blocks other sites from spamming the form on our behalf.
@@ -175,46 +170,36 @@ async function handleWaitlist(request, env, ctx) {
     return json({ ok: true }, 200);
   }
 
-  const values = {};
-  for (const field of FIELDS) {
-    const value = string(body[field.key]).trim();
-    if (field.required && !value) {
-      return json({ ok: false, error: 'Please add your name and email.' }, 422);
-    }
-    if (value.length > field.max) {
-      return json({ ok: false, error: 'One of the fields is too long.' }, 422);
-    }
-    values[field.key] = value;
+  // Sign-up asks for one thing: an email address.
+  const email = string(body.email).trim();
+  if (!email) {
+    return json({ ok: false, error: 'Please add your email.' }, 422);
   }
-
-  if (!EMAIL_RE.test(values.email)) {
+  if (email.length > SIGNUP_EMAIL_MAX) {
+    return json({ ok: false, error: 'That email address is too long.' }, 422);
+  }
+  if (!EMAIL_RE.test(email)) {
     return json({ ok: false, error: 'That email address does not look right.' }, 422);
   }
 
-  if (!isValidDob(values.dob)) {
-    return json({ ok: false, error: 'That date of birth does not look right.' }, 422);
-  }
-
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-  const limited = await isRateLimited(env, ip, ctx);
+  const limited = await isRateLimited(env, ip, ctx, 'register');
   if (limited) {
     return json({ ok: false, error: 'Too many submissions. Try again in a minute.' }, 429, {
       'Retry-After': String(RATE_WINDOW_SECONDS)
     });
   }
 
+  const embedFields = [{ name: 'Email', value: clean(email), inline: true }];
+
   const payload = {
-    username: 'HackDev Waitlist',
+    username: 'HackDev',
     allowed_mentions: { parse: [] },
     embeds: [
       {
-        title: 'New HackDev waitlist entry',
+        title: 'New HackDev sign-up',
         color: 0x03bd98,
-        fields: FIELDS.map((field) => ({
-          name: field.label,
-          value: clean(field.type === 'date' ? formatDate(values[field.key]) : values[field.key]),
-          inline: field.inline
-        })),
+        fields: embedFields,
         timestamp: new Date().toISOString(),
         footer: { text: 'hackdev.abdulrahman.im' }
       }
@@ -230,7 +215,7 @@ async function handleWaitlist(request, env, ctx) {
     });
 
     if (!response.ok) {
-      console.error('Discord rejected waitlist entry:', response.status, await response.text());
+      console.error('Discord rejected registration:', response.status, await response.text());
       return json({ ok: false, error: 'Could not save your details. Please try again.' }, 502);
     }
   } catch (error) {
@@ -429,7 +414,7 @@ async function handleApply(request, env, ctx) {
 }
 
 /** Best-effort per-IP throttle. Add a RATE_LIMIT KV namespace to enable it. */
-async function isRateLimited(env, ip, ctx, prefix = 'waitlist') {
+async function isRateLimited(env, ip, ctx, prefix = 'register') {
   const kv = env.RATE_LIMIT;
   if (!kv) {
     return false;

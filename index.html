@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HackDev - A one-day portfolio hackathon in Islamabad</title>
-  <meta name="description" content="HackDev is a free, one-day, beginner-friendly web-development hackathon in Islamabad. Learn the basics, build your personal portfolio, and ship it live before the day ends.">
-  <meta name="theme-color" content="#011a0f">
+  <title>HackDev - A one-day web-dev hackathon for teens in Islamabad</title>
+  <meta name="description" content="HackDev is a free, one-day web-development hackathon for teens aged 13 to 18 in Islamabad. Register for Saturday 6 February 2027, learn the basics, and ship your own portfolio before the day ends.">
+  <meta name="theme-color" content="#0a0a0c">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://hackdev.abdulrahman.im/">
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain-text summary for AI assistants">
-  <meta property="og:title" content="HackDev - Build and ship your portfolio in a day">
-  <meta property="og:description" content="A free, one-day, beginner-friendly web-development hackathon in Islamabad. No experience needed. One day. One live portfolio.">
+  <meta property="og:title" content="HackDev - A one-day web-dev hackathon for teens in Islamabad">
+  <meta property="og:description" content="Free, one-day, beginner-friendly web-development hackathon for teens aged 13 to 18 in Islamabad. Register now. One day. One live portfolio.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hackdev.abdulrahman.im/">
   <meta property="og:site_name" content="HackDev">
@@ -20,8 +20,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="HackDev">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="HackDev - Build and ship your portfolio in a day">
-  <meta name="twitter:description" content="A free, one-day, beginner-friendly web-development hackathon in Islamabad. No experience needed. One day. One live portfolio.">
+  <meta name="twitter:title" content="HackDev - A one-day web-dev hackathon for teens in Islamabad">
+  <meta name="twitter:description" content="Free, one-day, beginner-friendly web-development hackathon for teens aged 13 to 18 in Islamabad. Register now. One day. One live portfolio.">
   <meta name="twitter:image" content="https://hackdev.abdulrahman.im/assets/og/hackdev-og.png">
   <meta name="twitter:image:alt" content="HackDev">
   <meta name="application-name" content="HackDev">
@@ -31,7 +31,8 @@
   <link rel="icon" href="assets/icons/favicon-16.png" sizes="16x16" type="image/png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preload" href="assets/fonts/Excalifont-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/InstrumentSerif-Italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styling/style.css">
 
   <!-- Structured data so search engines and AI assistants can read the event facts. -->
@@ -46,7 +47,7 @@
         "name": "HackDev",
         "inLanguage": "en",
         "image": "https://hackdev.abdulrahman.im/assets/og/hackdev-og.png",
-        "description": "A free, one-day, beginner-friendly web-development hackathon in Islamabad where every participant ships a live portfolio website."
+        "description": "A free, one-day, beginner-friendly web-development hackathon in Islamabad for teens aged 13 to 18, where every participant ships a live portfolio website."
       },
       {
         "@type": "Person",
@@ -60,7 +61,7 @@
         "@type": "Event",
         "@id": "https://hackdev.abdulrahman.im/#event",
         "name": "HackDev",
-        "description": "A one-day, beginner-friendly web-development hackathon. Participants learn the basics of modern web development, then build and deploy a personal portfolio website before the day ends. No prior coding experience required, and generative AI is not allowed for projects. Run by an independent organiser rather than a company, university, or sponsor.",
+        "description": "A free, one-day, beginner-friendly web-development hackathon for teens aged 13 to 18. Participants learn the basics of modern web development, then build and deploy a personal portfolio website before the day ends. No prior coding experience required, and generative AI is not allowed for projects. Run by an independent organiser rather than a company, university, or sponsor.",
         "url": "https://hackdev.abdulrahman.im/",
         "image": ["https://hackdev.abdulrahman.im/assets/og/hackdev-og.png"],
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -68,6 +69,13 @@
         "startDate": "2027-02-06T10:00:00+05:00",
         "endDate": "2027-02-06T21:00:00+05:00",
         "isAccessibleForFree": true,
+        "typicalAgeRange": "13-18",
+        "audience": {
+          "@type": "PeopleAudience",
+          "audienceType": "Teenagers aged 13 to 18",
+          "suggestedMinAge": 13,
+          "suggestedMaxAge": 18
+        },
         "location": {
           "@type": "Place",
           "name": "Venue to be confirmed",
@@ -89,7 +97,7 @@
         "@type": "WebPage",
         "@id": "https://hackdev.abdulrahman.im/#webpage",
         "url": "https://hackdev.abdulrahman.im/",
-        "name": "HackDev - A one-day portfolio hackathon in Islamabad",
+        "name": "HackDev - A one-day web-dev hackathon for teens in Islamabad",
         "isPartOf": { "@id": "https://hackdev.abdulrahman.im/#website" },
         "about": { "@id": "https://hackdev.abdulrahman.im/#event" },
         "primaryImageOfPage": {
@@ -107,39 +115,31 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Who can attend?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HackDev is only for teens aged 13 to 18 on 6 February 2027. You do not need a school or college ID, and you do not need any coding experience."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "When and where is HackDev?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Saturday, 6 February 2027, from 10:00 AM to 9:00 PM. The venue is still being confirmed, and the waitlist hears first."
+              "text": "Saturday, 6 February 2027, from 10:00 AM to 9:00 PM in Islamabad. The venue is still being confirmed. Every registered participant gets the venue and next steps by email and WhatsApp."
             }
           },
           {
             "@type": "Question",
-            "name": "Who is behind HackDev?",
+            "name": "Is HackDev free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "HackDev is run by AbdulRahman, an independent developer in Islamabad. There is no company, university, or committee behind it, and no sponsor owns it."
+              "text": "Yes. The event is covered by the organiser and by sponsors, so participants pay nothing."
             }
           },
           {
             "@type": "Question",
-            "name": "Why is HackDev free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Because cost is the easiest reason not to try. The event is covered by the organiser and by sponsors, so participants pay nothing."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is this the registration?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. This page is a waitlist, not the registration form. It puts you on the list so you hear the venue and registration link first. Real registration opens later on a separate event page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need experience or a college ID?",
+            "name": "Do I need experience?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. HackDev is built for people who have never shipped a website. Bring a laptop and its charger, and that is it."
@@ -147,10 +147,26 @@
           },
           {
             "@type": "Question",
-            "name": "Is there an age limit?",
+            "name": "How does registration work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No, but under-18 participants need consent from a parent or guardian. That will be collected when registration opens."
+              "text": "Enter your email in the form at the top of this page and press Sign up. The venue and next steps come to your email. A confirmation step closer to the date keeps seats from going to no-shows."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a parent or guardian?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HackDev is only for teens aged 13 to 18 on 6 February 2027. If you are under 18, a parent or guardian will need to give consent before the event."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is generative AI allowed in projects?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Projects must be built without generative AI, and using it means disqualification."
             }
           },
           {
@@ -166,15 +182,7 @@
             "name": "How many people can attend?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Capacity is not set yet. It depends on the venue and how many mentors we can confirm. A confirmation step closer to the date keeps seats from going to no-shows."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is generative AI allowed in projects?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Projects must be built without generative AI, and using it means disqualification."
+              "text": "Capacity is not set yet. It depends on the venue and how many mentors we can confirm."
             }
           },
           {
@@ -183,6 +191,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. Host team and volunteer applications are open to all ages. If you are under 18, a parent or guardian needs to give consent on the form."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who is behind HackDev?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HackDev is run by AbdulRahman, an independent developer in Islamabad. There is no company, university, or committee behind it, and no sponsor owns it."
             }
           }
         ]
@@ -194,300 +210,322 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="vignette" aria-hidden="true"></div>
 
-  <svg class="svg-sprite" aria-hidden="true" focusable="false">
-    <symbol id="i-arrow" viewBox="0 0 16 16">
-      <path d="M2 8h11M9 4l4 4-4 4"/>
-    </symbol>
-    <symbol id="i-external" viewBox="0 0 16 16">
-      <path d="M3 12 12 3M5 3h7v7"/>
-    </symbol>
-    <symbol id="i-back" viewBox="0 0 16 16">
-      <path d="M14 8H3M7 4 3 8l4 4"/>
-    </symbol>
-    <symbol id="i-down" viewBox="0 0 16 16">
-      <path d="M8 2v11M4 9l4 4 4-4"/>
-    </symbol>
-  </svg>
-
-  <div class="page">
-    <div class="page-inner">
-      <header class="site-header">
-        <a class="brand" href="./" aria-label="HackDev home"><img src="assets/brand/hackdev-wordmark.png" alt="HackDev" width="130" height="28"></a>
-        <!-- <a class="header-link" href="https://abdulrahman.im" aria-label="AbdulRahman's main portfolio">
-           <span class="header-link-full">abdulrahman.im</span> -->
-          <!-- <span class="header-link-short">portfolio</span> -->
-          <!-- <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-        </a> -->
-      </header>
-
-      <main id="main">
-        <div class="crumb">
-          <!-- <a class="back-link" href="../index.html">
-            <svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>
-            <span>All events</span>
-          </a> -->
-          <!-- <span class="crumb-index">Event 01</span> -->
+  <main id="main">
+    <section class="hero" aria-labelledby="event-title">
+      <div class="hero-grid shell">
+        <div class="hero-copy">
+          <p class="hero-kicker"></p>
+          <h1 id="event-title">HackDev</h1>
+          <p class="hero-by">Islamabad · Saturday, 6 February 2027</p>
+          <p class="lede">Learn the basics of modern web development, build your own personal portfolio, and ship it live before the day ends.</p>
+          <ul class="hero-facts">
+            <li>13–18 only</li>
+            <li>free</li>
+            <li>10 AM – 9 PM</li>
+          </ul>
         </div>
 
-        <section class="event-hero" aria-labelledby="event-title">
-          <div class="badges">
-
-          </div>
-
-          <h1 id="event-title">HackDev</h1>
-          <p class="event-tagline">Build, ship, and deploy your personal portfolio website in a single day.</p>
-          <p class="exclusive-note">No experience needed. Open to everyone.</p>
-
-          <div class="hero-actions">
-            <a class="btn" href="#register">
-              <span>Join the waitlist</span>
-              <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
-            </a>
-            <a class="btn btn--ghost" href="#schedule">See timing</a>
-          </div>
-        </section>
-
-        <dl class="meta-bar">
-          <div class="meta-cell">
-            <dt>Date</dt>
-            <dd>06 Feb 2027</dd>
-          </div>
-          <div class="meta-cell">
-            <dt>Venue</dt>
-            <dd>Pending</dd>
-          </div>
-          <div class="meta-cell meta-cell--hours">
-            <dt>Hours</dt>
-            <dd>10:00 AM–9:00 PM</dd>
-          </div>
-          <div class="meta-cell">
-            <dt>For</dt>
-            <dd>Anyone</dd>
-          </div>
-          <div class="meta-cell">
-            <dt>Cost</dt>
-            <dd>Free</dd>
-          </div>
-        </dl>
-        <p class="meta-note">This is a waitlist, not registration. Registrations will open soon...</p>
-
-        <section class="section" id="about" aria-labelledby="about-title">
-          <h2 id="about-title">About HackDev</h2>
-          <div class="section-body">
-            <p>HackDev is a web-development hackathon in Islamabad, open to anyone - students, self-taught beginners, or anyone who just wants a reason to finally build something.
-              It is built for people who have never shipped a website before.</p>
-            <p>You will learn the basics of modern web development in the morning, then spend the rest of the day building your own
-              personal portfolio. By evening, it goes live on the internet. <strong>No prior coding experience required.</strong></p>
-            <p class="callout">You'll leave with your own portfolio built, some coding knowledge and guide to learning and more places to compete.</p>
-            <p class="bring"><span>Bring</span> a laptop + charger, and a mind ready to learn and build.</p>
-          </div>
-        </section>
-
-        <section class="section" id="schedule" aria-labelledby="schedule-title">
-          <h2 id="schedule-title">THE EVENT DAY </h2>
-          <p class="section-lede">10:00 AM to 9:00 PM.</p>
-
-          <div class="schedule">
-            <div class="schedule-row">
-              <div class="schedule-time">10:00 AM – 10:45 AM</div>
-              <div class="schedule-content">
-                <h3>Check-in &amp; Icebreaking</h3>
-                <p>QR check-in, a quick welcome, a chance to meet everyone, form teams, and make friends ^_^</p>
-              </div>
+        <div class="hero-register" id="register">
+          <form class="reg-form reg-panel panel" action="#register" aria-labelledby="register-title" aria-describedby="form-note">
+            <div class="reg-head">
+              <h2 id="register-title">sign up for HackDev</h2>
             </div>
 
-            <div class="schedule-row">
-              <div class="schedule-time">10:45 AM – 12:15 PM</div>
-              <div class="schedule-content">
-                <h3>Web-dev crash workshop</h3>
-                <p>A complete workshop with all the coding and shipping knowledge you need, plus tips.</p>
-              </div>
-            </div>
-
-            <div class="schedule-row">
-              <div class="schedule-time">12:15 PM – 02:30 PM</div>
-              <div class="schedule-content">
-                <h3>Work time :)</h3>
-                <p>After the workshop, get into teams (or keep the one you came with) and start building!!!</p>
-              </div>
-            </div>
-
-            <div class="schedule-row">
-              <div class="schedule-time">02:30 PM – 03:15 PM</div>
-              <div class="schedule-content">
-                <h3>Lunch &amp; prayer break</h3>
-                <p>Eat & Drink & Pray if you want to.. otherwise be LOCKED INN 💻</p>
-              </div>
-            </div>
-
-            <div class="schedule-row">
-              <div class="schedule-time">03:15 PM – 07:00 PM</div>
-              <div class="schedule-content">
-                <h3>Work time :) *2</h3>
-                <p>Get back to your desks and complete your projects</p>
-              </div>
-            </div>
-
-            <div class="schedule-row">
-              <div class="schedule-time">07:00 PM</div>
-              <div class="schedule-content">
-                <h3>Ship &amp; deploy</h3>
-                <p>7 PM is the deadline for submissions, so be fast!!! 🏃🏃‍♂️‍➡️</p>
-              </div>
-            </div>
-
-            <div class="schedule-row">
-              <div class="schedule-time">07:00 PM – 07:20 PM</div>
-              <div class="schedule-content">
-                <h3>Podium & Rating</h3>
-                <p>Review others' projects, rate them, they rate yours</p>
-              </div>
-            </div>
-
-            <div class="schedule-row">
-              <div class="schedule-time">07:20 PM – 08:00 PM</div>
-              <div class="schedule-content">
-                <h3>Winners' project showcase</h3>
-                <p>The people that win gotta show their projects to everyone :) and get some rewards :D</p>
-              </div>
-            </div>
-
-            <div class="schedule-row">
-              <div class="schedule-time">08:00 PM – 09:00 PM</div>
-              <div class="schedule-content">
-                <h3>Closing Ceremony</h3>
-                <p>You can leave if you want... or be there for the closing ceremony (for certificates too)</p>
-              </div>
-            </div>
-
-          </div>
-
-          <p class="schedule-note">The day runs 10:00 AM to 9:00 PM; blocks may shift slightly on the day.</p>
-          <p class="schedule-note">NO GENERATIVE AI IS ALLOWED <i>or you get disqualified</i></p>
-          <p class="schedule-note">YOU CAN ASK FOR HELP ANYTIME <i>incase you dont understand anything</i></p>
-          <p class="schedule-note">Disqualified participants will be asked to leave... unfortunately</p>
-        </section>
-
-        <section class="section" id="sponsors" aria-labelledby="sponsors-title">
-          <h2 id="sponsors-title">Sponsorship &amp; Collaboration</h2>
-          <div class="section-body">
-            <p>Sponsor one line - venue, food, printing, prizes, swag, or cloud credits - or the whole day. Universities, student communities, and other groups can collaborate instead: send participants, host the room or a workshop, lend mentors or judges, or help us promote it.</p>
-            <p>Sponsors get their name and logo on the site, the stage, and the certificates, a mention in the opening and closing, a recap post after the day, and the option to send a mentor or judge. Collaborators get partner credit and a say in how their community joins. Not sure which fits? Message me and we will work out what you can offer.</p>
-            <p>Sponsorship is settled through direct vendor payments or a named local partner, with a ledger and receipts available to sponsors.</p>
-            <div class="hero-actions hero-actions--start">
-              <a class="btn" href="https://wa.me/923262842245?text=Hi%2C%20I%27d%20like%20to%20discuss%20collaboration%20or%20sponsorship%20for%20HackDev.%20Can%20we%20talk%3F" target="_blank" rel="noopener">
-                <span>Discuss sponsorship / collaboration</span>
-                <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section class="section" id="faq" aria-labelledby="faq-title">
-          <h2 id="faq-title">Questions</h2>
-          <div class="faq">
-            <div class="faq-item">
-              <h3>When and where is HackDev?</h3>
-              <p>Saturday, 6 February 2027, from 10:00 AM to 9:00 PM. The venue is being confirmed.</p>
-            </div>
-            <div class="faq-item">
-              <h3>Who is behind HackDev?</h3>
-              <p>HackDev is run by AbdulRahman, an independent developer in Islamabad. There is no company, university, or committee behind it.</p>
-            </div>
-            <div class="faq-item">
-              <h3>Why is HackDev free?</h3>
-              <p>Because cost is the easiest reason not to try. The event is covered by the organiser and by sponsors, so participants pay nothing.</p>
-            </div>
-            <div class="faq-item">
-              <h3>Is this the registration?</h3>
-              <p>No. This page is a waitlist, not the registration form. It puts you on the list so you hear the venue and registration link first. Real registration opens soon...</p>
-            </div>
-            <div class="faq-item">
-              <h3>Do I need experience?</h3>
-              <p>No. HackDev is built for people who have never shipped a website. Bring a laptop and its charger, and that is it.</p>
-            </div>
-            <div class="faq-item">
-              <h3>Is there an age limit?</h3>
-              <p>No. HackDev is open to all ages. Under-18 participants need consent from a parent or guardian, collected when registration opens.</p>
-            </div>
-            <div class="faq-item">
-              <h3>Are there prizes?</h3>
-              <p>Prizes are planned, but the format and value are not decided yet.</p>
-            </div>
-            <div class="faq-item">
-              <h3>Is generative AI allowed in projects?</h3>
-              <p>No. Projects must be built without generative AI, and using it means disqualification.</p>
-            </div>
-            <div class="faq-item">
-              <h3>Can I volunteer or join the host team?</h3>
-              <p>Yes. Host team and volunteer applications are open. If you are under 18, a parent or guardian needs to give consent on the form.</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="register" id="register" aria-labelledby="register-title">
-          <div class="register-copy">
-            <h2 id="register-title">Get on the list</h2>
-            <p>This is a waitlist, not registration. Registrations will open soon...</p>
-            <p class="register-alt">Want updates and people to build with? Join the <a href="https://chat.whatsapp.com/EGH9WJm0tx9EIE0uwYXwUB" target="_blank" rel="noopener">WhatsApp community <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>.</p>
-            <div class="team-apply">
-              <p class="team-apply-title">Join the team</p>
-              <div class="team-apply-links">
-                <a class="btn btn--ghost" href="/host/">Apply to be a host</a>
-                <a class="btn btn--ghost" href="/volunteer/">Apply as a volunteer</a>
-              </div>
-              <p class="team-apply-note">Under-18s are welcome - they just need a parent or guardian's consent on the form.</p>
-            </div>
-          </div>
-
-          <form class="waitlist" action="#register" aria-describedby="form-note">
             <div class="field field--honey" aria-hidden="true">
               <label for="website">Website</label>
               <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
             </div>
-            <div class="field">
-              <label for="name">Name</label>
-              <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" maxlength="80" required>
-            </div>
+
             <div class="field">
               <label for="email">Email</label>
               <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="120" required>
             </div>
-            <div class="field">
-              <label for="dob">Date of birth</label>
-              <input id="dob" name="dob" type="date" autocomplete="bday" min="1900-01-01" required>
-            </div>
-            <div class="field">
-              <label for="affiliation">School / college / workplace</label>
-              <input id="affiliation" name="affiliation" type="text" placeholder="your institution" autocomplete="organization" maxlength="80">
-            </div>
-            <div class="field">
-              <label for="grade">Grade / year / role</label>
-              <input id="grade" name="grade" type="text" placeholder="e.g. 12-F, 2nd year, designer" maxlength="40">
-            </div>
-            <button class="btn btn--full" type="submit">Join the waitlist</button>
-            <p class="form-note" id="form-note" role="status" aria-live="polite">No spam - just the date, venue, and next steps.</p>
+
+            <button class="control-btn control-btn--full" type="submit">Sign up</button>
+            <p class="form-note" id="form-note" role="status" aria-live="polite">Free to attend. For teens aged 13–18. Your details are never shared with 3rd party</p>
             <noscript>
-              <p class="form-note">Enable JavaScript to join the waitlist.</p>
+              <p class="form-note">Enable JavaScript to sign up.</p>
             </noscript>
           </form>
-        </section>
-      </main>
 
-      <footer class="site-footer">
-        <p>Made with 💘 by AbdulRahman</p>
-        <nav class="footer-links" aria-label="Footer">
-          <a href="https://chat.whatsapp.com/EGH9WJm0tx9EIE0uwYXwUB" target="_blank" rel="noopener">Community</a>
-          <a href="#sponsors">Sponsor/collab</a>
-          <!-- <a href="https://abdulrahman.im">Portfolio</a> -->
-          <a href="https://wa.me/923262842245?text=can%20I%20get%20some%20help%20with%20HackDev%20event%3F" target="_blank">
-  WhatsApp
-</a>
-        </nav>
-      </footer>
+
+        </div>
+
+        <div class="hero-media">
+          <figure class="hero-art">
+            <img src="assets/banner.png" alt="HackDev banner: project screens and doodles behind the HackDev wordmark" width="430" height="430" fetchpriority="high">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="landing-body shell">
+      <section class="band reveal" id="about" aria-labelledby="about-title">
+        <h2 class="band-title" id="about-title">what is HackDev?</h2>
+        <div class="panel">
+          <div class="panel-body band-prose">
+            <p><strong>HackDev</strong> is a free, one-day web-development hackathon for teens aged <strong>13 to 18</strong> in <strong>Islamabad</strong>, on <strong>Saturday, 6 February 2027</strong>. It is built for people who have never shipped a website before.</p>
+            <p>You learn the basics of modern web development in the morning, then spend the rest of the day building your own personal portfolio. By the evening it is live on the internet. <strong>No prior coding experience required.</strong></p>
+            <p class="callout">You leave with your own portfolio built, some coding knowledge, a guide to keep learning, and more places to compete.</p>
+            <p class="bring"><span>Bring</span> a laptop + charger, and a mind ready to learn and build.</p>
+            <dl class="facts">
+              <div>
+                <dt>When</dt>
+                <dd>06 Feb 2027</dd>
+              </div>
+              <div>
+                <dt>Where</dt>
+                <dd>Islamabad</dd>
+              </div>
+              <div>
+                <dt>For</dt>
+                <dd>Teens</dd>
+              </div>
+              <div>
+                <dt>Cost</dt>
+                <dd>Free</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="band reveal" id="schedule" aria-labelledby="schedule-title">
+        <h2 class="band-title" id="schedule-title">the event day</h2>
+        <div class="panel">
+          <ol class="rows">
+            <li class="row">
+              <span class="step-idx" aria-hidden="true">01</span>
+              <span class="row-label">Check-in &amp; icebreaking
+                <span class="row-hint">QR check-in, a quick welcome, a chance to meet everyone, form teams, and make friends.</span>
+              </span>
+              <span class="row-time">10:00 – 10:45 AM</span>
+            </li>
+            <li class="row">
+              <span class="step-idx" aria-hidden="true">02</span>
+              <span class="row-label">Web-dev crash workshop
+                <span class="row-hint">A complete workshop with all the coding and shipping knowledge you need, plus tips.</span>
+              </span>
+              <span class="row-time">10:45 AM – 12:15 PM</span>
+            </li>
+            <li class="row">
+              <span class="step-idx" aria-hidden="true">03</span>
+              <span class="row-label">Work time
+                <span class="row-hint">After the workshop, get into teams (or keep the one you came with) and start building.</span>
+              </span>
+              <span class="row-time">12:15 – 2:30 PM</span>
+            </li>
+            <li class="row">
+              <span class="step-idx" aria-hidden="true">04</span>
+              <span class="row-label">Lunch &amp; prayer break
+                <span class="row-hint">Eat, drink, pray if you want to. Or stay locked in on your project.</span>
+              </span>
+              <span class="row-time">2:30 – 3:15 PM</span>
+            </li>
+            <li class="row">
+              <span class="step-idx" aria-hidden="true">05</span>
+              <span class="row-label">Work time, part two
+                <span class="row-hint">Get back to your desks and complete your projects.</span>
+              </span>
+              <span class="row-time">3:15 – 7:00 PM</span>
+            </li>
+            <li class="row">
+              <span class="step-idx" aria-hidden="true">06</span>
+              <span class="row-label">Ship &amp; deploy
+                <span class="row-hint">7 PM is the deadline for submissions, so be fast.</span>
+              </span>
+              <span class="row-time">7:00 PM</span>
+            </li>
+            <li class="row">
+              <span class="step-idx" aria-hidden="true">07</span>
+              <span class="row-label">Peer review &amp; rating
+                <span class="row-hint">Review other projects and rate them. They rate yours.</span>
+              </span>
+              <span class="row-time">7:00 – 7:20 PM</span>
+            </li>
+            <li class="row">
+              <span class="step-idx" aria-hidden="true">08</span>
+              <span class="row-label">Winners' project showcase
+                <span class="row-hint">The winners show their projects to everyone and get some rewards.</span>
+              </span>
+              <span class="row-time">7:20 – 8:00 PM</span>
+            </li>
+            <li class="row">
+              <span class="step-idx" aria-hidden="true">09</span>
+              <span class="row-label">Closing ceremony &amp; certificates
+                <span class="row-hint">Stay for the close and pick up your certificate.</span>
+              </span>
+              <span class="row-time">8:00 – 9:00 PM</span>
+            </li>
+          </ol>
+        </div>
+        <ul class="schedule-notes">
+          <li><strong>No generative AI</strong> is allowed in projects, or you get disqualified.</li>
+          <li>Ask the organisers for help at any time, in case you do not understand anything.</li>
+          <li>Disqualified participants will be asked to leave. Blocks may shift slightly on the day.</li>
+        </ul>
+      </section>
+
+      <section class="band band-hours reveal" id="hours" aria-labelledby="hours-title">
+        <p class="hours-fig" aria-hidden="true">11</p>
+        <div class="hours-say">
+          <h2 class="band-title" id="hours-title"><span class="sr-only">11 </span>hours</h2>
+          <p class="band-prose">one saturday, ten in the morning to nine at night. the morning is for learning, the afternoon is for building, and by seven in the evening your site is live. stay to the end for the showcase and certificates.</p>
+        </div>
+      </section>
+
+      <section class="band reveal" id="outcomes" aria-labelledby="outcomes-title">
+        <h2 class="band-title" id="outcomes-title">what you leave with</h2>
+        <div class="cards">
+          <article class="card">
+            <span class="card-idx">01</span>
+            <h3>a live portfolio</h3>
+            <p>Your own site, built and deployed on the day, with a link you can send to anyone.</p>
+          </article>
+          <article class="card">
+            <span class="card-idx">02</span>
+            <h3>the workshop + guide</h3>
+            <p>A complete web-dev crash course, plus a learning guide for what to build next.</p>
+          </article>
+          <article class="card">
+            <span class="card-idx">03</span>
+            <h3>a certificate</h3>
+            <p>Handed out at the closing ceremony for everyone who stays to the end.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="band reveal" id="team" aria-labelledby="team-title">
+        <h2 class="band-title" id="team-title">join the team</h2>
+        <div class="cards cards--two">
+          <article class="card">
+            <span class="card-idx">before + during</span>
+            <h3>host team</h3>
+            <p>Help build the event: workshop, mentoring, logistics, design, outreach, or money. More responsibility, a few planning calls, and a piece of the day to lead. Open to all ages; under 18 needs guardian consent on the form.</p>
+            <div class="actions">
+              <a class="control-btn is-quiet" href="/host/">apply to be a host</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="card-idx">on the day</span>
+            <h3>volunteer</h3>
+            <p>Keep the day moving: check-in, setup, floating, photos, food, and making sure nobody is stuck. Open to all ages; under 18 needs guardian consent on the form.</p>
+            <div class="actions">
+              <a class="control-btn is-quiet" href="/volunteer/">apply as a volunteer</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="band reveal" id="sponsors" aria-labelledby="sponsors-title">
+        <h2 class="band-title" id="sponsors-title">sponsorship &amp; collaboration</h2>
+        <div class="panel">
+          <div class="panel-body band-prose">
+            <p><strong>Sponsor one line</strong> - venue, food, printing, prizes, swag, or cloud credits - or the whole day. Universities, student communities, and other groups can collaborate instead: send participants, host the room or a workshop, lend mentors or judges, or help us promote it.</p>
+            <p>Sponsors get their name and logo on the site, the stage, and the certificates, a mention in the opening and closing, a recap post after the day, and the option to send a mentor or judge. Collaborators get partner credit and a say in how their community joins. Not sure which fits? Message me and we will work out what you can offer.</p>
+            <p>Sponsorship is settled through direct vendor payments or a named local partner, with a ledger and receipts available to sponsors.</p>
+            <div class="actions">
+              <a class="control-btn" href="https://wa.me/923262842245?text=Hi%2C%20I%27d%20like%20to%20discuss%20collaboration%20or%20sponsorship%20for%20HackDev.%20Can%20we%20talk%3F" target="_blank" rel="noopener">discuss sponsorship / collaboration</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band reveal" id="faq" aria-labelledby="faq-title">
+        <h2 class="band-title" id="faq-title">questions?</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-q"><span class="faq-q-idx">01</span><span class="faq-q-label">who can attend?</span><span class="faq-q-sign" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><div class="faq-a-inner"><p>HackDev is only for teens aged 13 to 18 on 6 February 2027. You do not need a school or college ID, and you do not need any coding experience.</p></div></div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q"><span class="faq-q-idx">02</span><span class="faq-q-label">when and where is HackDev?</span><span class="faq-q-sign" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><div class="faq-a-inner"><p>Saturday, 6 February 2027, from 10:00 AM to 9:00 PM in Islamabad. The venue is still being confirmed. Every registered participant gets the venue and next steps by email and WhatsApp.</p></div></div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q"><span class="faq-q-idx">03</span><span class="faq-q-label">is HackDev free?</span><span class="faq-q-sign" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><div class="faq-a-inner"><p>Yes. The event is covered by the organiser and by sponsors, so participants pay nothing.</p></div></div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q"><span class="faq-q-idx">04</span><span class="faq-q-label">do I need experience?</span><span class="faq-q-sign" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><div class="faq-a-inner"><p>No. HackDev is built for people who have never shipped a website. Bring a laptop and its charger, and that is it.</p></div></div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q"><span class="faq-q-idx">05</span><span class="faq-q-label">how does registration work?</span><span class="faq-q-sign" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><div class="faq-a-inner"><p>Enter your email in the form at the top of this page and press Sign up. The venue and next steps come to your email. A confirmation step closer to the date keeps seats from going to no-shows.</p></div></div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q"><span class="faq-q-idx">06</span><span class="faq-q-label">do I need a parent or guardian?</span><span class="faq-q-sign" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><div class="faq-a-inner"><p>HackDev is only for teens aged 13 to 18 on 6 February 2027. If you are under 18, a parent or guardian will need to give consent before the event.</p></div></div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q"><span class="faq-q-idx">07</span><span class="faq-q-label">is generative AI allowed in projects?</span><span class="faq-q-sign" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><div class="faq-a-inner"><p>No. Projects must be built without generative AI, and using it means disqualification.</p></div></div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q"><span class="faq-q-idx">08</span><span class="faq-q-label">are there prizes?</span><span class="faq-q-sign" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><div class="faq-a-inner"><p>Prizes are planned, but the format and value are not decided yet. Nothing is promised that is not confirmed.</p></div></div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q"><span class="faq-q-idx">09</span><span class="faq-q-label">how many people can attend?</span><span class="faq-q-sign" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><div class="faq-a-inner"><p>Capacity is not set yet. It depends on the venue and how many mentors we can confirm.</p></div></div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q"><span class="faq-q-idx">10</span><span class="faq-q-label">can I volunteer or join the host team?</span><span class="faq-q-sign" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><div class="faq-a-inner"><p>Yes. Host team and volunteer applications are open to all ages. If you are under 18, a parent or guardian needs to give consent on the form.</p></div></div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q"><span class="faq-q-idx">11</span><span class="faq-q-label">who is behind HackDev?</span><span class="faq-q-sign" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><div class="faq-a-inner"><p>HackDev is run by AbdulRahman, an independent developer in Islamabad. There is no company, university, or committee behind it, and no sponsor owns it.</p></div></div>
+          </details>
+        </div>
+      </section>
     </div>
-  </div>
+  </main>
+
+  <footer class="page-foot">
+    <div class="foot-cols shell">
+      <div class="foot-about">
+        <h2>a project by <a href="https://hacktech.me">HackTech</a></h2>
+        <p>HackDev is a free, one-day, beginner-friendly web-development hackathon for teens aged 13 to 18 in Islamabad, on Saturday, 6 February 2027. Learn the basics, build your personal portfolio, and ship it live before the day ends.</p>
+        <p>HackDev is an event by <a href="https://hacktech.me/" target="_blank" rel="noopener">HackTech</a>, a free teen tech community in Islamabad.</p>
+      </div>
+      <div class="foot-side">
+        <nav class="foot-nav" aria-label="Footer">
+          <div class="foot-col">
+            <h3>event</h3>
+            <ul>
+              <li><a href="#about">about</a></li>
+              <li><a href="#schedule">schedule</a></li>
+              <li><a href="#outcomes">what you get</a></li>
+              <li><a href="#faq">faq</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <h3>get involved</h3>
+            <ul>
+              <li><a href="#register">register</a></li>
+              <li><a href="/host/">host team</a></li>
+              <li><a href="/volunteer/">volunteer</a></li>
+              <li><a href="#sponsors">sponsor / collaborate</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <h3>connect</h3>
+            <ul>
+              <li><a href="https://hacktech.me" target="_blank" rel="noopener">hacktech community</a></li>
+              <li><a href="https://chat.whatsapp.com/EGH9WJm0tx9EIE0uwYXwUB" target="_blank" rel="noopener">whatsapp community</a></li>
+              <li><a href="https://wa.me/923262842245?text=can%20I%20get%20some%20help%20with%20HackDev%20event%3F" target="_blank" rel="noopener">message on whatsapp</a></li>
+              <!-- <li><a href="https://abdulrahman.im" target="_blank" rel="noopener">abdulrahman.im</a></li> -->
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </div>
+    <p class="foot-mark" aria-hidden="true">HackDev</p>
+  </footer>
 
   <script src="js/main.js" defer></script>
 </body>
