@@ -1,7 +1,7 @@
 {
   "name": "HackDev",
   "short_name": "HackDev",
-  "description": "A free, one-day, beginner-friendly web-development hackathon for teens aged 13 to 18 in Islamabad. Build and ship your personal portfolio in a single day.",
+  "description": "A free, one-day, beginner-friendly web-development hackathon for teens aged 13 to 18. Build and ship your personal portfolio in a single day.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/",

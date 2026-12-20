@@ -1,6 +1,6 @@
 # HackDev
 
-HackDev is the event website for a free, one-day, beginner-friendly web-development hackathon in Islamabad for teens aged 13 to 18. It presents the event in the style of Hack Club event pages: a registration form first, then the event explanation, schedule, outcomes, team and sponsorship details, and FAQ. It also hosts application forms for the host team and volunteers. HackTech, the teen tech community behind HackDev, has its own separate site in the sibling `../hacktech/` folder.
+HackDev is the event website for a free, one-day, beginner-friendly web-development hackathon for teens aged 13 to 18. It presents the event in the style of Hack Club event pages: a registration form first, then the event explanation, schedule, outcomes, team and sponsorship details, and FAQ. It also hosts application forms for the host team and volunteers. HackTech, the teen tech community behind HackDev, has its own separate site in the sibling `../hacktech/` folder.
 
 **Live site:** https://hackdev.abdulrahman.im/
 
@@ -90,7 +90,7 @@ The site is meant to be quoted by AI assistants when someone pastes the link, so
 
 - `robots.txt` allows search and AI agents (GPTBot, ChatGPT-User, ClaudeBot, Claude-User, PerplexityBot, CCBot, and others) and sets `Content-Signal: search=yes, ai-input=yes, ai-train=yes`.
 - `llms.txt` is the canonical plain-text summary: what the event is, who organises it and why, schedule, rules, registration, FAQ, sponsorship, and contacts. It is served publicly at `/llms.txt` (it must not be added to `.assetsignore`).
-- The page carries JSON-LD (`WebSite`, `Person`, `Event`, `WebPage`, `FAQPage`). The `Event` declares `typicalAgeRange: "13-18"` and a `PeopleAudience` with suggested ages 13 to 18. The organiser is a `Person`, not an `Organization`, on purpose: there is no company behind the event.
+- The page carries JSON-LD (`WebSite`, `Organization`, `Event`, `WebPage`, `FAQPage`). The `Event` declares `typicalAgeRange: "13-18"` and a `PeopleAudience` with suggested ages 13 to 18. The organiser is `HackTech`, a teen tech community, not a company.
 - The visible FAQ in `#faq` is mirrored in `FAQPage` JSON-LD and in `llms.txt`. Keep the three copies in sync: a mismatch is worse than no FAQ.
 - `sitemap.xml` lists the event page, `llms.txt`, and the two application pages.
 
@@ -175,7 +175,7 @@ The browser posts to `/api/apply` with `type: "host"` or `type: "volunteer"`. Th
 
 ## HackTech community site
 
-HackTech (the teen tech community behind HackDev) is a separate, independent site in the sibling `../hacktech/` folder: `index.html`, `style.css`, `favicon.svg`, and its own font files in `assets/fonts/`. It does not share files with this project. The HackDev page links to `https://hacktech.abdulrahman.im/` in its footer, and the HackTech page links back to HackDev for the event.
+HackTech (the teen tech community behind HackDev) is a separate, independent site in the sibling `../hacktech/` folder: `index.html`, `style.css`, `favicon.svg`, and its own font files in `assets/fonts/`. It does not share files with this project. The HackDev page links to `https://hacktech.me/` in its footer, and the HackTech page links back to HackDev for the event.
 
 ## Community, sponsorship, and collaboration
 
